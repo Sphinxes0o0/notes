@@ -7,13 +7,6 @@ description: "车端 AI Agent IAM 综合设计文档：第 1 章 — 为什么�
 
 > **版本**: v1.0
 > **日期**: 2026-07-23
-> **整合自**:
-> - `ai-agent-security-iam/report.md` — 通用 Agent IAM 基础概念、大厂方案
-> - `vehicle-edge-ai-security/report.md` — 车端场景特有设计
-> - `vehicle-iam-llm-guard-whitepaper/whitepaper.md` — 整合知识体系
-> - `nio-vehicle-ai-agent-security-framework-design-v1/framework-design-v2-integrated.md` — 工程实施规格
-
----
 
 ## 目录
 

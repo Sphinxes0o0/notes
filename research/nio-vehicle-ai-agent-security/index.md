@@ -14,21 +14,21 @@ description: "NIO 车端 AI Agent 安全研究合集：文件清单（按主题�
 
 | 文件 | 来源 | 内容 |
 |---|---|---|
-| [`edge-ai-security-report.md`](./edge-ai-security-report.md) | 原 `vehicle-edge-ai-security/report.md` | 车载端侧 AI 模型安全与 IAM 方案深度调研（端到端自动驾驶 / VLM / 智能座舱 LLM Agent） |
-| [`iam-llm-guard-whitepaper.md`](./iam-llm-guard-whitepaper.md) | 原 `vehicle-iam-llm-guard-whitepaper/whitepaper.md` | 车载 IAM + LLM Guard 综合白皮书 v1.0（评审稿） |
+| [`edge-ai-security-report.md`](./edge-ai-security-report.md) | 调研报告 | 车载端侧 AI 模型安全与 IAM 方案深度调研（端到端自动驾驶 / VLM / 智能座舱 LLM Agent） |
+| [`iam-llm-guard-whitepaper.md`](./iam-llm-guard-whitepaper.md) | 综合白皮书 | 车载 IAM + LLM Guard 体系、威胁模型与车规约束 |
 
 ### 2. 整合设计层（How）
 
 | 文件 | 来源 | 内容 |
 |---|---|---|
-| [`vehicle-iam-integrated.md`](./vehicle-iam-integrated.md) | 原根目录 `vehicle-iam-integrated.md` | 车端 AI Agent IAM 综合设计文档 v1.0（2026-07-23）—— 跨车端 / 智驾 / 座舱的统一 IAM 模型 |
+| [`vehicle-iam-integrated.md`](./vehicle-iam-integrated.md) | 综合设计 | 跨座舱 / 智驾 / 车控的统一 IAM 模型 |
 
 ### 3. 框架实施层（Spec）
 
 | 文件 | 来源 | 内容 |
 |---|---|---|
-| [`framework-design/index.md`](./framework-design/index.md) | 原 `nio-vehicle-ai-agent-security-framework-design-v1/README.md` | NIO 车端 AI Agent 安全框架正式设计文档入口 |
-| [`framework-design/framework-design-v2-integrated.md`](./framework-design/framework-design-v2-integrated.md) | — | Framework v2.0 整合版（合并 ASG v0.1 + 四梯队调研） |
+| [`framework-design/index.md`](./framework-design/index.md) | 框架入口 | NIO 车端 AI Agent 安全框架正式设计文档入口 |
+| [`framework-design/framework-design-v2-integrated.md`](./framework-design/framework-design-v2-integrated.md) | 实施规格 | Framework v2.0 集成设计与接口定义 |
 
 ## 阅读路径建议
 

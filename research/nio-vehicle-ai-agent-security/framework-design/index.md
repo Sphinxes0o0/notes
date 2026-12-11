@@ -1,6 +1,6 @@
 ---
 title: Framework Design
-description: "Framework Design：文件说明、设计文档结构、配套文档、评审建议。"
+description: "Framework Design：文件说明、设计文档结构与评审建议。"
 ---
 
 # NIO Vehicle AI Agent Security Framework — 正式设计文档
@@ -9,8 +9,6 @@ description: "Framework Design：文件说明、设计文档结构、配套文�
 > **日期**: 2026-07-21
 > **状态**: 评审稿
 > **主交付物**: [`framework-design-v2-integrated.md`](./framework-design-v2-integrated.md) — **整合 spec v2.0（Framework + ASG）**
->
-> **历史版本**: v1.1 设计 spec 见 git history（已合并入 v2.0）
 >
 > **v2.0 增量**:
 > - 整合 Framework v1.1 + ASG v0.1 两份设计稿
@@ -29,7 +27,7 @@ description: "Framework Design：文件说明、设计文档结构、配套文�
 ## 设计文档结构
 
 ```
-框架设计文档 v1.0
+框架设计文档 v2.0
 ├─ 0. 文档信息
 ├─ 1. 背景与目标
 ├─ 2. 整体架构（全景图 + 凭证流）
@@ -51,18 +49,9 @@ description: "Framework Design：文件说明、设计文档结构、配套文�
 ├─ 附录 C: 修订历史
 ```
 
-## 配套文档
-
-- `../nio-asg-design/architecture.md` — 配套的 **AgentSec Gateway（ASG）** 网关层设计（lib + daemon）
-- `../llm-agent-delegation-research-2026/README.md` — 本设计的**调研依据**（四梯队资料 + 决策对齐表）
-
 ## 评审建议
 
 1. **第 1 轮（架构层）**: 重点看 §2 整体架构 + §13 决策汇总
 2. **第 2 轮（模块层）**: 按 §3-§10 顺序 review 各模块
 3. **第 3 轮（威胁 / 落地）**: §11 威胁模型 + §14 Roadmap
 4. **第 4 轮（合规）**: §15 风险与缓解 + 跟 KMSS / 认证团队对齐
-
-## 反馈
-
-请直接在 Confluence 评审页面或对应 GitLab MR 上留言，标注"FD v1.0"前缀。
