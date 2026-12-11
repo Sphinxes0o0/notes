@@ -1044,18 +1044,6 @@ rules:
 - AWS AgentCore Identity: https://aws.amazon.com/bedrock/
 - MCP Security: https://arxiv.org/abs/2504.03767
 
-### 整合源文档
-- `../ai-agent-security-iam/report.md`
-- `../vehicle-edge-ai-security/report.md`
-- `../llm-app-security-architecture/report.md`
-- `../owasp-llm-top10-defenses/report.md`
-- `../atlas-ai-security-101/AI-Security-101-CN.md`
-- `../llm-agent-delegation-research-2026/README.md`
-- `../nio-asg-design/architecture.md`
-- `../nio-vehicle-ai-agent-security-framework-design-v1/framework-design-v2-integrated.md`
-
----
-
 ## 附录 D — 修订历史
 
 | 版本 | 日期 | 变更 |

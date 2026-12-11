@@ -201,8 +201,13 @@ export default defineConfig({
       { text: '安全', link: '/security/' },
       { text: '工具', link: '/tools/' },
       { text: '知识库', link: '/tools/pyramid' },
-      { text: 'AI 编码 Agent', link: '/coding_agent/' },
-      { text: '研究', link: '/research/' },
+      {
+        text: 'AI / Agent 研究与实践',
+        items: [
+          { text: 'AI 编码 Agent', link: '/coding_agent/' },
+          { text: '研究合集', link: '/research/' }
+        ]
+      },
       {
         text: '课程',
         items: [

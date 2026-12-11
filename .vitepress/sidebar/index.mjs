@@ -5,8 +5,7 @@ import networkSidebar from './network.mjs'
 import midwareSidebar from './midware.mjs'
 import securitySidebar from './security.mjs'
 import toolsSidebar from './tools.mjs'
-import codingAgentSidebar from './coding_agent.mjs'
-import researchSidebar from './research.mjs'
+import aiAgentPracticeSidebar from './ai_agent_practice.mjs'
 import datastructureSidebar from './datastructure.mjs'
 import designPatternsSidebar from './design_patterns.mjs'
 import networkFundamentalsSidebar from './network_fundamentals.mjs'
@@ -23,8 +22,8 @@ export default {
   '/midware/': midwareSidebar,
   '/security/': securitySidebar,
   '/tools/': toolsSidebar,
-  '/coding_agent/': codingAgentSidebar,
-  '/research/': researchSidebar,
+  '/coding_agent/': aiAgentPracticeSidebar,
+  '/research/': aiAgentPracticeSidebar,
   '/datastructure/': datastructureSidebar,
   '/design_patterns/': designPatternsSidebar,
   '/network_fundamentals/': networkFundamentalsSidebar,

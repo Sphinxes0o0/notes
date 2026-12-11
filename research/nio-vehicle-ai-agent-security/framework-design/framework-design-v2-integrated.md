@@ -5,11 +5,6 @@ description: "NIO Vehicle AI Agent Security Framework — Integrated Design Spec
 
 # NIO Vehicle AI Agent Security Framework — Integrated Design Spec v2.0
 
-> **整合自**：
-> - `framework-design-v1.html` (Framework v1.1, 完整协议栈)
-> - `../nio-asg-design/architecture.md` (ASG v0.1, 嵌入式车规单进程形态)
-> - `../llm-agent-delegation-research-2026/README.md` (四梯队调研)
->
 > **目标读者**: Coding Agent / 实施工程师
 > **格式**: 紧凑 markdown, 去装饰, 决策/模块/API/字段
 > **关系说明**: Framework = 顶层协议栈, ASG = 车规级实现形态 (单进程 + 2 Gate)
@@ -1297,36 +1292,7 @@ class ASGTicketIssuer : public CredentialIssuer { ... };
 
 ---
 
-## 附录 B — 文档关系
-
-```
-┌──────────────────────────────────────────────────────────┐
-│  research/                                                │
-│  ├── llm-agent-delegation-research-2026/                 │
-│  │  └── README.md          ← 调研依据 (四梯队资料)         │
-│  ├── nio-asg-design/                                     │
-│  │  ├── architecture.md    ← ASG v0.1 (车规单进程)        │
-│  │  └── architecture-diagrams.md  ← 配套图                │
-│  └── nio-vehicle-ai-agent-security-framework-design-v1/  │
-│     ├── framework-design-v1.html   ← 评审稿 (含 mermaid)  │
-│     ├── framework-design-v1.md     ← Coding Agent spec    │
-│     └── framework-design-v2-integrated.md  ← 本文件       │
-│        (整合 Framework v1.1 + ASG v0.1)                   │
-└──────────────────────────────────────────────────────────┘
-```
-
-**本文档 = Framework v1.1 + ASG v0.1 整合**:
-- 顶层: Framework 协议栈 (JWT-SVID / gRPC / 3 层凭证)
-- 落地: ASG 形态 (单进程 + 2 Gate / HMAC Ticket / 8 API)
-- 关系: ASG 是 Framework 的车规级实现
-
----
-
 ## 附录 C — 参考资料
-
-- **Framework v1.1**: `framework-design-v1.html` (本目录, 含 10 个 mermaid)
-- **ASG v0.1**: `../nio-asg-design/architecture.md` (15.8 KB, 完整设计稿)
-- **调研**: `../llm-agent-delegation-research-2026/README.md`
 - **核心协议**:
   - RFC 8693 (Token Exchange): https://datatracker.ietf.org/doc/html/rfc8693
   - SPIFFE Federation: https://spiffe.io/docs/latest/spiffe-about/spiffe-federation/
@@ -1342,6 +1308,3 @@ class ASGTicketIssuer : public CredentialIssuer { ... };
 | 版本 | 日期 | 变更 |
 |------|------|------|
 | **v2.0** | 2026-07-21 | 整合 Framework v1.1 + ASG v0.1, 给出模块详细设计 + 完整接口定义 (gRPC + ASG 8 API + 数据结构) |
-| v1.1 | 2026-07-20 | Framework 完整设计稿 + POC 范围声明 + X.509/C509 长期演进 |
-| v1.0 | 2026-07-20 | Framework 初始评审稿 |
-| ASG v0.1 | 2026-07-20 | 嵌入式车规单进程形态 (niosec-devs 输出) |
