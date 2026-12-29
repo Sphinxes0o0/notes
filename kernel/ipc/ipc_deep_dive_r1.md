@@ -1,6 +1,6 @@
 ---
 title: "Linux 内核 IPC 子系统深度分析文档"
-description: "**版本**: R1"
+description: "分析 Linux 消息队列、信号量撤销、共享内存映射和 POSIX 消息通知的实现与锁规则。"
 ---
 # Linux 内核 IPC 子系统深度分析文档
 

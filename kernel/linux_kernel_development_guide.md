@@ -1,6 +1,6 @@
 ---
 title: "Linux 内核开发入门"
-description: "https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.15.4.tar.xz"
+description: "从获取和编译 Linux 内核源码、制作 rootfs，到用 QEMU 启动内核并通过 GDB 调试。"
 ---
 # Linux 内核开发入门
 
@@ -344,7 +344,3 @@ Linux 系统的启动过程可以分为以下几个阶段：
 5. **init**：
    * 内核启动后，运行第一个用户空间进程，通常是 init。
    * init 进程读取配置文件（如 /etc/inittab 或 systemd 配置）并启动系统服务。
-
----
-
-> 本文档整合了Linux内核编译、调试和驱动开发的基础知识，为内核开发提供完整的指导。 

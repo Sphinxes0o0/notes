@@ -1,24 +1,20 @@
 ---
 title: "Linux性能优化实战"
-description: "**Source:** https://learn.lianglianglee.com/专栏/Linux性能优化实战"
+description: "按 CPU、内存、磁盘和网络选择 Linux 性能工具，以网络入侵检测系统丢包为例定位瓶颈。"
 ---
 # Linux性能优化实战
 
-**Source:** https://learn.lianglianglee.com/专栏/Linux性能优化实战
-**NIDS Relevance:** ★★★★☆ (系统性能问题排查工具和方法论)
+参考：[Linux 性能优化实战](https://learn.lianglianglee.com/专栏/Linux性能优化实战)。以下按专栏目录整理排查思路，未逐篇核对原文。
 
-## 核心内容 (基于目录结构推断)
-
-### 性能优化维度
+## 性能指标与工具
 - **CPU性能**: 热点分析、调度优化、上下文切换
 - **内存性能**: 缓存命中率、OOM分析、SLUB/SLAB
 - **磁盘IO**: IOPS、吞吐量、blk-mq
 - **网络性能**: TCP参数、拥塞控制、软中断
 
-### 核心工具链
 | 工具 | 用途 |
 |------|------|
-| `perf` | CPU profiling,热点分析 |
+| `perf` | CPU 采样与热点分析 |
 | `bpftrace` | 动态内核追踪 |
 | `top/htop` | 进程/线程监控 |
 | `vmstat` | 虚拟内存统计 |
@@ -28,19 +24,15 @@ description: "**Source:** https://learn.lianglianglee.com/专栏/Linux性能优�
 | `ss` | Socket统计 |
 | `bcc/tools` | eBPF性能分析工具 |
 
-### 典型问题场景
-- CPU利用率100%但吞吐低 → 锁竞争/IO阻塞
-- 内存泄漏 → 堆外内存泄漏排查
-- 网络延迟高 → TCP参数/拥塞控制问题
-- 软中断不均衡 → RSS/RPS配置
+## 从现象选择排查路径
 
-### NIDS Relevance
-1. **性能瓶颈定位**: NIDS丢包通常因CPU/内存/网络瓶颈，用perf/bpftrace定位
-2. **软中断优化**: 网络包处理依赖softirq，优化RX/TX平衡
-3. **TCP参数调优**: net.core.somaxconn、net.ipv4.tcp_max_syn_backlog等影响NIDS连接处理
-4. **eBPF观测**: bpftrace/bcc工具可实时观测NIDS数据包处理路径
-5. **缓存优化**: NIDS flow table缓存命中率影响检测性能
+- **CPU 满载但吞吐低**：先用 `top` 确认忙的是哪些线程，再用 `perf` 区分计算热点与自旋锁竞争。若线程大多阻塞在 I/O 上，用 `vmstat` 和 `iostat` 检查等待情况。
+- **进程内存持续增长**：对照进程常驻内存与堆分析结果，堆大小稳定时再排查堆外分配和内存映射。
+- **网络延迟高**：用 `ss` 查看队列、往返时间和重传，再结合抓包判断是否涉及拥塞控制。
+- **软中断集中在少数 CPU**：对照 `/proc/interrupts` 和 `/proc/softirqs` 的增量，检查网卡队列、IRQ 亲和性与 RSS/RPS 配置。参见[接收路径与中断处理](../network/linux_net-stack/linux-网络栈接收数据rx原理及内核实现2022)。
 
-## 关联概念
--  — Linux网络栈概览
--  — IRQ/softirq机制
+## 示例：网络入侵检测系统（NIDS）丢包
+
+沿[Linux 网络栈](../network/stack_deep_dive)对比同一时段的网卡、内核和抓包程序丢包计数。若丢包集中在接收队列，检查软中断分布和收发负载；若检测线程跟不上，使用 `perf` 检查流表访问和缓存未命中，用 `bpftrace` 或 BCC 追踪内核收包路径。用户态优化示例见[深入理解软件性能](../sys/software-performance-deep-thinking)。
+
+只有在排查本机监听服务的连接排队时，才需要关注 `net.core.somaxconn`（监听积压队列上限）和 `net.ipv4.tcp_max_syn_backlog`（半连接队列上限）。两者均不控制被动抓包队列。

@@ -1,5 +1,6 @@
 ---
 type: source
+title: 系统编程笔记
 source-type: github
 tags: [system-programming, linux]
 path: raw/notes/sys/

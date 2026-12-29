@@ -1,5 +1,6 @@
 ---
 type: source
+title: 数据结构与算法笔记
 source-type: github
 sources: [notes-datastructure]
 tags: [data-structures, algorithms]

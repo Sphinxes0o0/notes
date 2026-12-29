@@ -539,3 +539,9 @@ Updated:
 - wiki/interview-index.md — Added pdf-interview-books cross-reference
 
 Cross-linked all new entities (2+ wikilinks per page verified).
+
+## [2026-12-29] 迁入内容复核
+
+- 将 C++ 索引中重复的 Abseil 系列入口改为按主题排列的 83 篇来源链接。
+- 按正文标题补齐 6 篇 Notes 来源页的 `title`。
+- 核对迁移基线中的 6 处失效链接。当前版本已无断链，补记未收录的 lwIP 索引和两篇原稿的历史路径。

@@ -1,28 +1,19 @@
 ---
 search: false
 title: "Pi Agent"
-description: "**PI Agent** (π Agent) is a minimal, extensible terminal coding harness that adapts to your workflows rather than forcing you to change them. Originally created by Mario Zechner, it has grown into a…"
+description: "Pi 的实现与扩展方式，以及 pi-ai、oh-my-pi Hashline 和子代理任务分发的源码笔记。"
 ---
 # Pi Agent
 
-**PI Agent** (π Agent) is a minimal, extensible terminal coding harness that adapts to your workflows rather than forcing you to change them. Originally created by Mario Zechner, it has grown into a full-featured AI agent framework with multiple implementations and a rich ecosystem.
-
-The core philosophy is to stay small at its core while being extensible through TypeScript extensions, skills, prompt templates, themes, and pi packages.
-
-> **Note:** "PI" or "π" refers to multiple related but distinct projects — the original TypeScript/Node.js implementation and several forks/ports (notably a Rust version and oh-my-pi). This document covers the main implementations.
-
----
-
+Pi（π）是 Mario Zechner 创建的终端编程助手。原版基于 TypeScript 和 Node.js，可通过 TypeScript 扩展、技能、提示词模板、主题和 Pi 包定制工作流。阅读源码时需区分原版、oh-my-pi 分支和 Rust 移植版。
 
 ## 分篇阅读
 
-正文按原章节顺序分篇，旧章节链接仍可跳转。
-
-- [Implementations](./pi-agent/01-sections)
-- [2. pi-ai 统一 API：40+ Provider 的抽象](./pi-agent/02-sections)
-- [2. oh-my-pi Hashline 编辑机制（Content Hashes as Anchors）](./pi-agent/03-sections)
-- [5. 关键文件索引](./pi-agent/04-sections)
-- [4. Subagent Task Fan-out 机制](./pi-agent/05-sections)
+- [实现对比、架构与使用示例](./pi-agent/01-sections)
+- [pi-ai 如何统一模型提供商的 API](./pi-agent/02-sections)
+- [oh-my-pi Hashline：用内容哈希定位编辑位置](./pi-agent/03-sections)
+- [关键文件索引与定制示例](./pi-agent/04-sections)
+- [子代理任务分发（Subagent Task Fan-out）](./pi-agent/05-sections)
 
 <script setup>
 import LegacyAnchorRedirect from "../.vitepress/components/LegacyAnchorRedirect.vue"

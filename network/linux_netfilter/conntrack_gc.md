@@ -1,6 +1,6 @@
 ---
 title: "Linux conntrack 双向流与 GC 机制源码级速查表"
-description: "数据结构说明"
+description: "追踪 Netfilter 连接跟踪条目的哈希定位、生命周期和垃圾回收过程，整理相关调优接口。"
 ---
 # Linux conntrack 双向流与 GC 机制源码级速查表
 

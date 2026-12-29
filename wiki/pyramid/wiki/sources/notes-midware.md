@@ -1,5 +1,6 @@
 ---
 type: source
+title: 中间件笔记
 source-type: github
 tags: [middleware, someip, automotive]
 path: raw/notes/midware/

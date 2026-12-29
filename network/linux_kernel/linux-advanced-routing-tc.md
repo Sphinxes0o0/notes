@@ -1,60 +1,30 @@
 ---
 title: "Linux Advanced Routing & Traffic Control HOWTO"
-description: "**Source:** https://lartc.org/howto/index.html"
+description: "多出口策略路由、Netfilter 标记与 TC 分类的配合。"
 ---
 # Linux Advanced Routing & Traffic Control HOWTO
 
 **Source:** https://lartc.org/howto/index.html
-**NIDS Relevance:** ★★★★★ (packet filtering/classification/qos深度，Netfilter集成)
 
-## 核心内容
+## 多出口策略路由
 
-### iproute2套件
-`ip`命令操作：links, addresses, routes, ARP, tunnel, maddr
+iproute2 的 `ip` 命令管理链路、地址、路由、ARP 邻居、隧道和组播地址（`link`、`addr`、`route`、`neigh`、`tunnel`、`maddr`）。
 
-### 路由策略数据库 (Routing Policy Database)
-- 源地址策略路由 (source policy routing)
-- 多uplink场景负载均衡
-- 支持OSPF/BGP动态路由 (via Zebra)
+多条上行链路可以按源地址选择出口。路由策略数据库（RPDB）按优先级匹配 `ip rule`，规则指定查找哪张路由表；表内的等价多路径路由可在多个下一跳之间分担流量。动态路由由 OSPF/BGP 守护进程学习，再通过 Zebra 等组件写入内核路由表。
 
-### Traffic Control (tc)
+## Netfilter 标记与 TC 分类
 
-#### Queueing Disciplines (qdisc)
-**Classful**: CBQ, HTB, PRIO
-**Classless**: TBF (token bucket), SFQ, RED, `netem` (网络仿真)
+以转发包为例，Netfilter 在路由查找前设置的 `fwmark` 可以同时供 `ip rule` 选表和出口 TC 的 `fw` 过滤器分类。标记保存在本机的 `sk_buff` 中；若要跨包复用，需配合连接跟踪保存和恢复标记。参见 [DSCP 与 MARK](./netfilter_dscp_mark.md) 和 [TC 队列与分类器](./linux-tc-traffic-control.md)。
 
-#### Filters & Classifiers
-- `u32`: 基于协议/IP/端口分类
-- `fw`: 基于firewall mark分类
-- `route`: 基于路由分类
-- `hash`: 哈希分类
+HOWTO 还涉及按路由结果分类（`route`）、哈希分流（`hash`）、区分服务标记（DSmark）和 ATM 链路仿真。
 
-#### 高级qdisc
-- **RED**: Random Early Detection (主动队列管理)
-- **DSmark**: Differentiated Services标记
-- **Ingress policing**: 入向流量限速
-- **ATM emulation**: ATM仿真
-
-### 安全与监控相关
-- Netfilter集成: `fwmark`用于packet标记和追踪
+## 其他场景
 - Reverse Path Filtering (反欺骗)
 - IPSEC隧道 (manual/自动keying, X.509)
 - GRE隧道 (封装流量)
 
-### 实用场景
-- 多接口负载均衡
-- 限速 (rate limiting/shaping)
 - SYN flood防护
 - 透明web缓存架构
 - 桥接和proxy ARP配置
 
-### NIDS Relevance
-1. **Packet Filtering**: u32/fw filter直接在kernel层过滤，可用于快速丢弃已知恶意流量
-2. **Traffic Classification**: 隔离suspicious flows，独立监控
-3. **QoS for IDS**: 为检测流量保障带宽，避免被大流量淹没
-4. **Netfilter Integration**: 连接追踪、NAT都与NIDS流量分析相关
-5. **netem**: 模拟网络损伤测试NIDS检测准确性
-
-## 关联概念
--  — TC eBPF direct-action mode
-- NIDS架构: tc filter → packet classification → Snort3
+分析 Snort3 捕获的流量时，先确认采集点位于 NAT 的哪一侧，再用[连接跟踪](./nf_conntrack_subsystem.md)关联转换前后的地址和端口。

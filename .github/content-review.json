@@ -1,7 +1,47 @@
 {
-  "reviewed_at": "2026-11-16",
+  "reviewed_at": "2026-12-29",
   "scope": "Tracked Markdown: short-page and prose-placeholder candidates. Source availability and proposed implementation checklists are retained explicitly. Missing prose links are advisory because navigation is audited independently.",
   "reviews": {
+    "kernel/ebpf/ebpf-android-network.md": {
+      "categories": ["stubs"],
+      "reason": "专题短文，覆盖启动时加载和固定 BPF 对象、Doze 按 UID 过滤两个环节。",
+      "sha256": "3b04f1df317a7aa4025c96ac7ef5e6807668c00add8c6afcde4c35ac3762f36a"
+    },
+    "network/linux_kernel/linux-advanced-routing-tc.md": {
+      "categories": ["stubs"],
+      "reason": "聚焦策略路由与 fwmark 分类，队列机制链接至独立 TC 笔记。",
+      "sha256": "b7597a98bafd2242d64a3dfff99740c1edb4b5f6f8f3efd2897efc4a54a28485"
+    },
+    "network/linux_kernel/linux-network-packet-flow.md": {
+      "categories": ["stubs"],
+      "reason": "逐步列出 IPv4 本机收发路径，计数器诊断另有交叉引用。",
+      "sha256": "0464ca7a305605d7fad49896214053909f144749552a242848ed893d88dacb20"
+    },
+    "network/performance/tcp-bypass-notes.md": {
+      "categories": ["stubs"],
+      "reason": "比较零拷贝、网卡卸载与 RDMA 的作用和限制。",
+      "sha256": "b9df57832d78fb5c0cef0461e0a905e55d761b1b32af39fd55bbfaaf71bb76c9"
+    },
+    "network/protocols/arp-table-aging.md": {
+      "categories": ["stubs"],
+      "reason": "邻居状态速查，区分可达性和垃圾回收，附观察方法。",
+      "sha256": "359d53a66c2117af86850e2b48e2dd91aa8680d9e3a861abf6f80d3d80f8c20d"
+    },
+    "network/tcpip/tcp-self-connection-plantegg.md": {
+      "categories": ["stubs"],
+      "reason": "围绕本机 TCP 自连解释同时打开和端口分配条件。",
+      "sha256": "44f6fbb373a52e9bc14d663ada1a22ced7ddef50d1d0aa10bafda150420d7ceb"
+    },
+    "network/tcpip/tcp-troubleshooting-plantegg.md": {
+      "categories": ["stubs"],
+      "reason": "按握手、吞吐与异常断开三类症状组织的排查清单。",
+      "sha256": "61323372253487fda67814c40f890bc6dcaa0082240b042b2c0d4569d8962a2c"
+    },
+    "sys/software-performance-deep-thinking.md": {
+      "categories": ["stubs"],
+      "reason": "性能度量短文，保留串行化时间和 Go 数据包处理案例。",
+      "sha256": "9179f66d403dc8739f537d33ddcbb3a35ac311de4d53d3b0b1143879629dd47f"
+    },
     "ccpp/concurrency/future/index.md": {
       "categories": [
         "stubs"
@@ -42,7 +82,7 @@
         "stubs"
       ],
       "reason": "长文分篇入口，含章节目录与旧锚点跳转组件，正文已迁入分篇。",
-      "sha256": "2f9de71b1001aebc719b073b94689da86fd8f8fda4373af6b979906a958bf5be"
+      "sha256": "48f7bbb445239f6d957766b0879ba0eb8acb79f0d800a417903b400d4a501c18"
     },
     "datastructure/开篇词_数据结构与算法_应该这样学.md": {
       "categories": [
@@ -70,21 +110,21 @@
         "stubs"
       ],
       "reason": "简明网络收发路径与术语摘要；不是待补全文，参数需结合运行环境。",
-      "sha256": "7cca84cf36d03c17018965434f5895d250f190186ea0b6fd271b8823da09e28a"
+      "sha256": "572e6180aee4df7c5fc1d2859d907ec1bcb49c8981219b005fd6c8aa80fca3cf"
     },
     "network/lwip-bridge-implementation.md": {
       "categories": [
         "stubs"
       ],
       "reason": "明确标注通用知识阅读提纲，包含网桥概念与关联阅读，不声称逐行复现实现。",
-      "sha256": "e8e989369d1eb129e58c45707145fe3ddd54862b07d480dffd67d3baa652ca61"
+      "sha256": "9467f1bf914631799d33569a3d1c8bcd229d47e896bc0dca7e6087f51543312b"
     },
     "network/plantegg-three-from-one.md": {
       "categories": [
         "stubs"
       ],
       "reason": "完整的简短故障案例；已修正 close 不影响 TCP 状态的错误表述并引用 RFC 9293。",
-      "sha256": "bcce11709572e72134ade2d1358d5a4140b24107aae549933d57f1f977cdcf36"
+      "sha256": "904933b4c2904e2c06378ec96bb25667a96d5d3dda982325139a383aa7dfc1e7"
     },
     "research/index.md": {
       "categories": [
@@ -182,7 +222,7 @@
         "placeholders"
       ],
       "reason": "未完成指信号量调整状态，是技术解释。",
-      "sha256": "21e832163f1e02d33b8e566d3a23bf7bd919048224cb797c376ea5614f41dfda"
+      "sha256": "75ed623818cebc99c9cb835af850b8db42be99aa083c35511d86fdebb62a2ee6"
     },
     "midware/a2a_iam_integration.md": {
       "categories": [

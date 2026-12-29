@@ -1,5 +1,6 @@
 ---
 type: source
+title: 设计模式笔记
 source-type: github
 sources: [notes-design-patterns]
 tags: [design-patterns, software-engineering]

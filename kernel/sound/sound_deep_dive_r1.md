@@ -1,6 +1,6 @@
 ---
 title: "Linux Kernel Sound 子系统深度分析文档"
-description: "**版本**: R1"
+description: "从 ALSA PCM 数据传输入手，梳理 ASoC 的动态音频路由、电源管理和数字音频接口时钟配置。"
 ---
 # Linux Kernel Sound 子系统深度分析文档
 

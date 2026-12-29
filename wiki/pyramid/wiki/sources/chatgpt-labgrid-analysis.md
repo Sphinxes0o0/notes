@@ -242,7 +242,7 @@ Place 的层次化设计支持多粒度资源管理：
 
 ---
 
-## 待补资料
+## 当前知识库未收录的资料
 
-- Labgrid 通用台架管理分析原稿
-- lwIP on seL4 专题原稿
+- Labgrid 通用台架管理分析原稿（synthesis/labgrid-bench-analysis）
+- lwIP on seL4 专题原稿（entities/linux/lwip/lwip-sel4-function）

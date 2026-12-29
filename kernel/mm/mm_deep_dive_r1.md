@@ -1,6 +1,6 @@
 ---
 title: "Linux MM 子系统深度分析 R1"
-description: "关键点:"
+description: "梳理 Linux 内核的伙伴系统、Slab 分配器、vmalloc、mmap 与页缓存，比较页面分配和内存映射的过程。"
 ---
 # Linux MM 子系统深度分析 R1
 

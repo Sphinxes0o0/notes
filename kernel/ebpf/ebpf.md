@@ -1,23 +1,23 @@
 ---
-title: "eBPF Tutorial 全教程速览"
-description: "**目标**：第一个 eBPF 程序 — hook `write()` 系统调用"
+title: "eBPF 教程速览"
+description: "按主题整理 libbpf 示例：系统调用跟踪、Map、事件传输、TC 与 XDP 包过滤。"
 ---
-# eBPF Tutorial 全教程速览
+# eBPF 教程速览
 
-> 来源：https://haolipeng.github.io/ebpf-tutorial/
-> 仓库：https://github.com/haolipeng/libbpf-ebpf-beginer
-> 环境：Ubuntu 24.04 (kernel 6.8+)，libbpf + C
+- 来源：[eBPF Tutorial](https://haolipeng.github.io/ebpf-tutorial/) · [示例仓库](https://github.com/haolipeng/libbpf-ebpf-beginer)
+- 环境：Ubuntu 24.04（内核 6.8+），libbpf + C
+- 背景：[eBPF 验证、JIT 与程序类型](./ebpf-how-ebpf-work)
 
 ---
 
 ## 🚀 快速开始
 
 ### Lesson 1: Hello World
-**目标**：第一个 eBPF 程序 — hook `write()` 系统调用
-**内核态**：定义 BPF Map 传 PID → 挂载 `tp/syscalls/sys_enter_write` → 匹配 PID 后 `bpf_printk`
-**用户态**：libbpf skeleton 加载 → 将自身 PID 写入 Map → attach → 读 `/sys/kernel/debug/tracing/trace_pipe`
-**核心 API**：`bpf_get_current_pid_tgid()`, `bpf_map_lookup_elem()`, `bpf_printk()`
-**用户态流程**：`open() → load() → update_map() → attach() → 运行 → destroy()`
+跟踪加载器自身的 `write()` 系统调用：
+
+1. 用户态通过 libbpf skeleton 打开并加载程序，将 `getpid()` 返回的进程 ID 写入 Map，再挂载到 `tp/syscalls/sys_enter_write`。
+2. BPF 程序用 `bpf_map_lookup_elem()` 读取目标 ID，与 `bpf_get_current_pid_tgid()` 的高 32 位（TGID）比较。匹配时调用 `bpf_printk()`。
+3. 从 `/sys/kernel/debug/tracing/trace_pipe` 读取输出，结束后调用 skeleton 的 `destroy()` 释放资源。
 
 ---
 
@@ -29,33 +29,27 @@ description: "**目标**：第一个 eBPF 程序 — hook `write()` 系统调用
 - `BPF_KPROBE(func_name, arg1, arg2, ...)` — 一行定义 kprobe，自动处理 pt_regs 解包
 - `BPF_CORE_READ(src, field)` — CO-RE 安全读取内核结构体字段
 - `PT_REGS_PARM1(ctx)` — 获取函数参数
-**查找函数**：`/sys/kernel/debug/tracing/available_filter_functions` 或 `bpftrace -l 'kfunc:*'`
+
+**查找函数**：用 `bpftrace -l 'kprobe:*'` 查找候选函数。`/sys/kernel/debug/tracing/available_filter_functions` 列出 ftrace 可跟踪的函数。
+
 **关键点**：kprobe 依赖内核内部实现，不同内核版本函数签名可能变化
 
 ### Lesson 3: Uprobe
-**目标**：hook 用户态程序的函数调用和返回
-**场景**：生产环境排查（不能挂 gdb）、监控应用函数入参/出参/返回值
-**文件**：`target.c`（被跟踪程序）+ `uprobe.bpf.c`（内核态）+ `uprobe.c`（用户态加载器）
-**关键点**：uprobe 可以监控用户态程序的具体函数行为，不需要修改目标程序
+无法使用 gdb 时，可用 uprobe 和 uretprobe 观察用户态函数的参数和返回值，无需修改目标程序。
+
+示例由 `target.c`（被跟踪程序）、`uprobe.bpf.c`（BPF 程序）和 `uprobe.c`（用户态加载器）组成。
 
 ### Lesson 8: Tracepoint
-**目标**：使用稳定的内核 tracepoint（比 kprobe 更优）
-**对比**：
 
 | 特性 | Tracepoint | Kprobe |
 |------|-----------|--------|
-| 稳定性 | ✅ 稳定内核 API | ⚠️ 依赖内核实现 |
-| 性能 | ✅ 开销较小 | ⚠️ 开销较大 |
-| 可移植性 | ✅ 跨版本稳定 | ⚠️ 版本可能变化 |
-| 灵活性 | ⚠️ 仅预定义位置 | ✅ 任意内核函数 |
+| 跨版本兼容性 | 事件通常较稳定，字段仍可能变化 | 依赖具体函数及其签名 |
+| 挂载位置 | 内核预定义事件 | 内核允许探测的位置 |
 
-**查找 tracepoint**：`cat /sys/kernel/debug/tracing/available_events` 或 `bpftrace -l`
-**SEC 格式**：`SEC("tp/<subsys>/<event>")`
-**关键**：需要查阅 `/sys/kernel/debug/tracing/events/<subsys>/<event>/format` 确定参数类型
+用 `cat /sys/kernel/debug/tracing/available_events` 或 `bpftrace -l 'tracepoint:*'` 查找事件。按 `SEC("tp/<subsys>/<event>")` 声明挂载点，并查阅 `/sys/kernel/debug/tracing/events/<subsys>/<event>/format` 确定字段类型。
 
 ### Lesson 9: Raw Tracepoint
-**目标**：比普通 tracepoint 更底层的 hook 方式
-**区别**：绕过 tracepoint 的参数格式化层，直接访问原始参数，性能更好
+Raw tracepoint 直接访问原始参数，可省去构造普通 tracepoint 事件记录的开销。
 
 ---
 
@@ -71,82 +65,72 @@ description: "**目标**：第一个 eBPF 程序 — hook `write()` 系统调用
 - `bpf_map_get_next_key()` — 遍历 Map
 
 ### Lesson 5: 内核态 Map
-**目标**：内核态创建 Map 并写入 → 用户态读取遍历
-**关键**：内核态用 `SEC(".maps")` 声明 Map，`bpf_map_update_elem` 写入；用户态通过 skeleton 访问
-**数据结构**：内核态用 struct 传递事件信息（pid, filename, comm 等），用户态解析显示
+在 BPF 源码中用 `SEC(".maps")` 声明 Map，由 libbpf 在加载时创建。BPF 程序调用 `bpf_map_update_elem()` 写入含 `pid`、`filename`、`comm` 等字段的结构体，用户态通过 skeleton 访问 Map 并遍历解析。
 
 ### Lesson 7: Ring/Perf Buffer
-**目标**：高性能数据传输 — perf event buffer vs ring buffer
-**perf buffer**：传统方式，每个 CPU 独立 buffer，需要 `bpf_perf_event_output()`
-**ring buffer**：新方式，共享环形缓冲区，`bpf_ringbuf_output()`
-**差异**：ring buffer 内存效率更高、API 更简单、支持可变长度数据
-**用户态**：`ring_buffer__new()` → `ring_buffer__poll()` → `ring_buffer__free()`
+- **Perf buffer**：通常每个 CPU 使用独立缓冲区，通过 `bpf_perf_event_output()` 上报事件。
+- **Ring buffer**：多个 CPU 可共享容量，通过 `bpf_ringbuf_output()` 写入变长事件。用户态流程为 `ring_buffer__new()` → `ring_buffer__poll()` → `ring_buffer__free()`。
 
 ---
 
 ## 🌐 网络编程
 
 ### Lesson 11: TC Ingress
-**目标**：拦截入站网络包（防火墙/流量控制）
-**挂载点**：网卡 ingress 方向
-**三层解析**：以太网头 → IP 头 → ICMP/TCP/UDP 协议识别
-**返回值**：
+在网卡 ingress 方向挂载分类器，依次解析以太网头和 IP 头，识别 ICMP、TCP 或 UDP。防火墙示例丢弃所有入站 ICMP 包。
+
+**TC 动作码**（分类器使用 direct-action 模式时应核对支持的动作）：
+
 | 返回值 | 含义 |
 |--------|------|
 | TC_ACT_OK (0) | 放行 |
 | TC_ACT_SHOT (2) | 丢弃 |
-| TC_ACT_PIPE (3) | 传递给下一个 filter |
+| TC_ACT_PIPE (3) | 在 TC 动作链中继续执行下一个动作 |
 | TC_ACT_STOLEN (4) | 消费掉（不再向上传递） |
 
 **用户态三步**：`if_nametoindex()` → `bpf_tc_hook_create()` → `bpf_tc_attach()`
-**示例**：丢弃所有入站 ICMP 包
 
 ### Lesson 12: TC Egress
 **目标**：拦截出站流量，和 TC Ingress 对称
 
-### Lesson 17 (实际编号 Lesson 14): XDP 过滤
-**目标**：在内核最早的数据包处理点（网卡驱动层）拦截
-**XDP 返回值**：
+### Lesson 17: XDP 过滤
+
+原笔记同时标注了 Lesson 14，以下沿用课程索引中的 L17。
+
 | 返回值 | 含义 |
 |--------|------|
 | XDP_DROP | 丢弃 |
 | XDP_PASS | 正常传递到内核栈 |
-| XDP_TX | 原路返回 |
-| XDP_REDIRECT | 重定向到其他网卡 |
+| XDP_TX | 从接收该包的同一网卡发出 |
+| XDP_REDIRECT | 重定向到其他网卡或 AF_XDP 套接字等目标 |
 | XDP_ABORTED | 错误丢弃 |
 
-**三种模式**：SKB（通用）< DRV（驱动级）< HW（硬件卸载）
-**关键**：必须边界检查 data/data_end，否则 BPF 验证器拒绝加载
-**与 TC 区别**：XDP 在网卡驱动层，比 TC 更早，性能更高，适合 DDoS 防护
+原生 XDP（DRV）在驱动中执行，早于 TC ingress。通用模式（SKB）在创建 `sk_buff` 后执行，硬件卸载模式（HW）需要网卡支持。直接读取包字段前，须通过 `data` 和 `data_end` 证明访问不会越界。
 
 ---
 
 ## 🔬 高级主题
 
 ### Lesson 6: Go 语言开发
-**目标**：用 Go 写 eBPF 用户态程序（cilium/ebpf 库）
-**关键**：Go 通过 bpf2go 工具将 .bpf.c 编译为 Go embed 对象，用 `collection.LoadAndAssign()` 加载
+使用 `cilium/ebpf` 开发用户态程序时，用 `bpf2go` 编译 `.bpf.c` 并生成嵌入 BPF 对象的 Go 代码，再通过 `CollectionSpec.LoadAndAssign()` 加载程序和 Map。
 
 ### Lesson 10: BTF
-**目标**：理解 BPF Type Format — eBPF 程序的类型信息格式
-**关键**：BTF 让 eBPF 程序跨内核版本兼容（CO-RE: Compile Once, Run Everywhere）
+BTF（BPF Type Format）描述类型信息。CO-RE（Compile Once, Run Everywhere）利用目标内核的 BTF 信息重定位字段访问，无法保证目标内核具备所需的挂载点和辅助函数。
 
 ### Lesson 13: SSL Sniff
-⚠️ **404 — 页面不存在，可能尚未完成**
+整理时课程页面返回 404。
 
 ---
 
 ## 🐝 实战项目
 
 ### Lesson 14: HTTPS 流量监控
-（未读取，推测：基于 SSL/TLS 库 hook 解密流量统计）
+原笔记仅记录课程标题。
 
 ### Lesson 15: 进程命令监控
-**目标**：hook `execve` 系统调用，监控所有进程启动命令
+观察 `execve` 调用，记录程序执行请求。调用可能失败，也不一定创建新进程。
 
 ### Lesson 16: Bash 命令监控
-**目标**：hook bash 的 `readline()` 函数，捕获所有 bash 命令输入
-**原理**：通过 uprobe attach 到 bash 进程的 readline 符号
+示例用 uprobe 跟踪 Bash 的 `readline` 符号，范围限于经过该函数的交互输入。
 
 ---
 
@@ -158,6 +142,6 @@ description: "**目标**：第一个 eBPF 程序 — hook `write()` 系统调用
 | ⭐⭐⭐ | L17 XDP | 高性能包过滤 — Snort3 可选加速路径 |
 | ⭐⭐⭐ | L7 Ring Buffer | NIDS 内核态→用户态事件上报 |
 | ⭐⭐ | L8 Tracepoint | 稳定的系统调用追踪 |
-| ⭐⭐ | L13 SSL Sniff | 加密流量分析（但目前404） |
+| ⭐⭐ | L13 SSL Sniff | 加密流量分析 |
 | ⭐ | L2 Kprobe | Linux 内核函数 hook |
 | ⭐ | L10 BTF | CO-RE 兼容性 |

@@ -37,7 +37,7 @@
 - [ ] 检查是否有重复内容可以合并
 
 ### 2. SEO 优化
-- [ ] 检查 meta description 是否完整
+- [x] 使用 `npm run check:frontmatter` 检查站点文档的 title 和 description 是否齐全
 - [ ] 添加 Open Graph 图片
 - [ ] 验证 sitemap 生成正确
 
@@ -52,7 +52,7 @@
 - [ ] 考虑添加自动图片压缩 CI
 
 ### 5. 内容扩展
-- [ ] 添加缺失的设计模式章节（如 观察者、装饰器等已存在于 content 但需确认 sidebar）
+- [x] 确认设计模式侧边栏已收录第 25 章装饰模式和第 33 章观察者模式
 - [ ] 统一复习题格式
 
 ---
@@ -95,12 +95,12 @@
 - [x] `network/protocols/arp-table-aging.md`（在 "协议" 分组中）
 - [x] `network/performance/tcp-bypass-notes.md`（在 "网络性能" 分组中）
 
-#### 6. frontmatter 覆盖率提升 ✓（脚本就绪，未实际 apply）
+#### 6. frontmatter 覆盖率提升 ✓
 - [x] 编写脚本：`.github/scripts/audit-frontmatter.js`（`--audit` / `--apply` 两种模式）
 - [x] 推断 title（优先 H1，回退文件名）
 - [x] 推断 description（首段截断 200 字符）
 - [x] 创建 GH Actions workflow：`.github/workflows/audit-frontmatter.yml`
-- [ ] **待用户决定**：是否运行 `node .github/scripts/audit-frontmatter.js --apply` 一次性补全 455 个无 frontmatter 文件
+- [x] 后续复核：`npm run check:frontmatter` 扫描范围内的文档均已包含 title 和 description
 
 #### 7. `midware/` 独立 sidebar ✓
 - [x] 从 `/network/` sidebar 中提取 "中间件" 块
@@ -123,12 +123,11 @@
 
 ### P2 - 建议
 
-#### 9. dead link 审计脚本
-- [ ] 编写 `.github/scripts/audit-deaddlinks.js`
-- [ ] 检查站内 markdown 中的相对链接
-- [ ] 检查 sidebar 配置中的所有 link
-- [ ] 可选：检查站外链接（HEAD 请求）
-- [ ] 新增 `.github/workflows/audit-deaddlinks.yml`
+#### 9. 链接检查 ✓
+- [x] `npm run check:links` 检查正文内部链接
+- [x] `npm run check:navigation` 检查导航与侧边栏链接
+- [x] `python3 scripts/link_check.py --external` 可选检查站外链接
+- [x] 工作流：`link-check-internal.yml` 和 `link-check-external.yml`
 
 #### 10. 清理 `ignoreMissing` 列表
 - [ ] 删除 `file_api/file_config.h`（不是语言标识符）
@@ -177,4 +176,4 @@
 ---
 
 *Review 时间: 2026-06-05*
-*最后更新: 2026-06-05*
+*清单复核: 2026-12-29*

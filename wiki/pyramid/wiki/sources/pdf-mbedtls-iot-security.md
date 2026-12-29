@@ -217,4 +217,4 @@ sources: []
 - [[sources/pdf-crypto-books]] — 图解密码技术 + OpenSSL Cookbook
 - [[entities/security/commercial-cryptography]] — 国密算法 SM2/SM3/SM4
 - [[entities/linux/kernel/index]] — 内核密码学子系统（crypto API）
-- [[sources/pdf-book-lwip]] — lwIP 嵌入式协议栈源码详解
+- lwIP 索引（lwip-index，当前知识库未收录）。相关书籍：[[sources/pdf-book-lwip|LwIP 协议栈源码详解]]。

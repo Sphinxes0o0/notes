@@ -1,16 +1,14 @@
 ---
 title: "TCP Bypass Notes"
-description: "Kernel TCP/IP provides: error detection, in-order delivery, flow/congestion control. Bypass alternatives needed for ultra-low-latency (HFT, trading systems)."
+description: "区分内核 TCP 零拷贝、网卡卸载和 RDMA 等低延迟传输方案。"
 ---
 # TCP Bypass Notes
 
 ## Why Bypass TCP/IP?
-Kernel TCP/IP provides: error detection, in-order delivery, flow/congestion control. Bypass alternatives needed for ultra-low-latency (HFT, trading systems).
+Latency-sensitive applications such as high-frequency trading systems may spend significant time in system calls, copies and scheduling. When bypassing the [kernel data path](../linux_kernel/linux-network-packet-flow.md), identify which component provides error detection, ordered delivery, flow control and congestion control.
 
 ## Zero-Copy
-- Uses DMA to transfer data directly from file buffer cache to network
-- Eliminates user-kernel data copies
-- Mainstream implementation: file-to-socket transfers only
+`sendfile()` can send file-cache pages through a socket without copying the payload through user space. With scatter-gather support, the NIC can read those pages via DMA. `MSG_ZEROCOPY` also supports eligible sends from user buffers. Both mechanisms can retain the kernel TCP stack.
 
 ## NIC Optimizations
 - **Interrupt coalescing**: Reduces CPU load but increases latency
@@ -19,17 +17,15 @@ Kernel TCP/IP provides: error detection, in-order delivery, flow/congestion cont
 - **RSS**: Distribute RX across multiple CPUs
 - **Offloads**: TCP segmentation, checksum, Large Receive
 
-## Four Bypass Options
-1. **iWARP** — RDMA over Ethernet
-2. **RoCE (Converged Ethernet)** — Data Centre Enhanced Ethernet
-3. **InfiniBand** — Converged interconnect
-4. **Open-MX** — Myricom API
-5. **GAMMA** — Genoa Active Message Machine
+## RDMA and message passing
 
-All operate within OFED (Open Fabrics Enterprise Distribution) stack.
+OFED (OpenFabrics Enterprise Distribution) provides RDMA software for several transports:
+
+1. **iWARP** — RDMA over TCP/IP, often with TCP processing offloaded to the adapter.
+2. **RoCE** — RDMA over Converged Ethernet. RoCEv1 uses Ethernet frames; RoCEv2 uses UDP/IP and supports routing. Data Center Bridging features can help manage congestion and loss.
+3. **InfiniBand** — an interconnect with native RDMA support.
+
+Other message-passing projects include **Open-MX**, an implementation of the Myricom MX API over Ethernet, and **GAMMA** (Genoa Active Message Machine). Neither requires the OFED stack as a general rule.
 
 ## Limitations
-- Dropping IP only works on Layer 2 networks
-- Ethernet has no guaranteed delivery
-- Broadcast issues beyond ~1024 addresses
-- Namespace and scalability concerns remain
+Raw Ethernet protocols confined to a Layer 2 domain need their own addressing and delivery semantics. Ethernet alone does not guarantee delivery. Broadcast load depends on traffic and domain size; 1,024 addresses is not a protocol limit.
