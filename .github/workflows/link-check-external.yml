@@ -14,6 +14,8 @@ on:
     - cron: '0 4 * * 0'
   workflow_dispatch:  # allow manual run from Actions tab
 
+concurrency: weekly-external-link-report
+
 permissions:
   contents: read
   issues: write  # for creating issues on breakage
@@ -78,21 +80,20 @@ jobs:
       - name: Open or update issue
         if: steps.check.outputs.broken_external != '0' && steps.check.outputs.broken_external != ''
         env:
-          BROKEN: ${{ steps.check.outputs.broken_external }}
           # gh CLI requires GH_TOKEN explicitly even though GITHUB_TOKEN
           # is auto-provided to Actions steps.
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          TITLE="🔗 Broken external links (${BROKEN})"
+          TITLE="🔗 Broken external links (weekly)"
           # Ensure labels exist (idempotent: gh label create errors if it
           # already exists, so swallow that case).
           gh label create links      --color "d93f0b" --description "External link check failures" 2>/dev/null || true
           gh label create automated  --color "ededed" --description "Filed by a GitHub Actions workflow" 2>/dev/null || true
-          # Dedupe: if an open issue with the same title exists, edit it;
-          # otherwise create a new one. The previous peter-evans/create-issue
-          # action did not auto-dedupe.
-          EXISTING=$(gh issue list --state open --search "${TITLE} in:title" --json number -q '.[0].number // empty')
+          # Keep the changing count in the body; avoid search index delays.
+          EXISTING=$(gh issue list --state open --label links --label automated \
+            --json number,title,author --limit 100 |
+            jq -r --arg title "$TITLE" '[.[] | select(.title == $title and .author.login == "app/github-actions")][0].number // empty')
           if [ -n "$EXISTING" ]; then
             gh issue edit "$EXISTING" --body-file /tmp/issue.md
             echo "Updated existing issue #${EXISTING}"
