@@ -14,7 +14,7 @@ What it checks:
   3. External links: `[text](https://...)` — HEAD request, check 2xx/3xx.
 
 Scope: a directory tree (default: notes/). Excludes node_modules,
-.vitepress/, and the VitePress srcExclude dirs (courses/, wiki/,
+.vitepress/, and the VitePress srcExclude dirs (courses/, wiki/, raw/,
 android/) which are intentionally not built.
 
 Limitations (by Simplicity First):
@@ -43,7 +43,7 @@ from pathlib import Path
 # ---------- Config ----------
 NOTES_ROOT = Path(os.environ.get("NOTES_ROOT", Path(__file__).resolve().parent.parent))
 PUBLIC_BASE = os.environ.get("NOTES_PUBLIC_BASE", "https://Sphinxes0o0.github.io/notes")
-SKIP_DIRS = {"node_modules", ".vitepress", "courses", "wiki", "android", ".git", "public"}
+SKIP_DIRS = {"node_modules", ".vitepress", "courses", "wiki", "raw", "android", ".git", "public"}
 REQUEST_TIMEOUT = 10  # seconds per URL
 USER_AGENT = "notes-link-checker/0.1 (+https://Sphinxes0o0.github.io/notes)"
 
@@ -62,7 +62,7 @@ INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 
 def iter_markdown(root: Path):
     for p in sorted(root.rglob("*.md")):
-        if any(part in SKIP_DIRS for part in p.relative_to(root).parts):
+        if p.relative_to(root).parts[0] in SKIP_DIRS or 'node_modules' in p.relative_to(root).parts:
             continue
         yield p
 
@@ -80,7 +80,7 @@ def collect_routes(root: Path) -> tuple[set[str], set[str], set[str]]:
     assets: set[str] = set()
     dirs: set[str] = {""}     # root is also a "dir"
     for p in root.rglob("*"):
-        if any(part in SKIP_DIRS for part in p.relative_to(root).parts):
+        if p.relative_to(root).parts[0] in SKIP_DIRS or 'node_modules' in p.relative_to(root).parts:
             continue
         rel = p.relative_to(root)
         rel_str = str(rel)

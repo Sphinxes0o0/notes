@@ -32,8 +32,8 @@ export default defineConfig({
   // Smooth scroll navigation
   smoothScroll: true,
 
-  // Exclude courses and wiki directories from VitePress processing
-  srcExclude: ['courses/**', 'wiki/**', 'android/**'],
+  // Source snapshots and full-text transcripts are never part of the site.
+  srcExclude: ['courses/**', 'wiki/**', 'raw/**', 'android/**'],
 
   // Ignore dead links for excluded content
   ignoreDeadLinks: true,
@@ -54,7 +54,7 @@ export default defineConfig({
     },
     // These grammars are unavailable in the installed Shiki bundle.
     // Keep their language labels and render them explicitly as plain text.
-    languages: ['dts', 'haproxy', 'snort', 'conf', 'pam', 'rego', 'cel', 'cedar', 'plantuml']
+    languages: ['dts', 'haproxy', 'snort', 'conf', 'pam', 'rego', 'cel', 'cedar', 'plantuml', 'ld']
       .map((name) => ({ name, scopeName: `text.${name}`, patterns: [] })),
     languageAlias: { 'file_api/file_config.h': 'c' }
   },
@@ -200,9 +200,9 @@ export default defineConfig({
       { text: '网络/协议', link: '/network/' },
       { text: '安全', link: '/security/' },
       { text: '工具', link: '/tools/' },
-      { text: '知识库', link: '/tools/pyramid' },
+      { text: '知识库', link: '/knowledge/' },
       {
-        text: 'AI / Agent 研究与实践',
+        text: 'AI / Agent',
         items: [
           { text: 'AI 编码 Agent', link: '/coding_agent/' },
           { text: '研究合集', link: '/research/' }
@@ -218,7 +218,8 @@ export default defineConfig({
         ]
       },
       { text: 'QEMU', link: '/qemu/' },
-      { text: '面试', link: '/interview/' }
+      { text: '面试', link: '/interview/' },
+      { text: '运动健康 ↗', link: 'https://sphinxes0o0.github.io/atlas/' }
     ],
 
     sidebar

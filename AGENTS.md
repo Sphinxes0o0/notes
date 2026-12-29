@@ -24,7 +24,7 @@ Follow local indentation: `.vitepress/config.mjs` uses two spaces. Preserve exis
 
 ## Testing Guidelines
 
-There is no repository-wide test framework or coverage target. Build the documentation, run the code-block audit, and inspect changed pages in the browser. Run `npm run check:links` and `npm run check:navigation` to verify site links and navigation. For Pyramid wikilinks, run `python3 wiki/pyramid/scripts/lint_wiki.py` and inspect its broken-link report. Validate executable examples using their own local toolchains and instructions.
+There is no repository-wide test framework or coverage target. Build the documentation, run the code-block audit, and inspect changed pages in the browser. Run `npm run check:links` and `npm run check:navigation` to verify site links and navigation. Maintain standard Markdown in `knowledge/` and topic `reference/` directories. Keep `raw/` snapshots out of the build. Validate executable examples using their own local toolchains and instructions.
 
 ## Commit & Pull Request Guidelines
 

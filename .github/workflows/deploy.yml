@@ -42,6 +42,8 @@ jobs:
         run: npm run docs:build
       - name: Check generated search index
         run: npm run check:search
+      - name: Verify knowledge pages and archive exclusion
+        run: npm run check:knowledge -- --dist
       - name: Check published pages, assets and link destinations
         run: |
           npm run docs:preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/notes-preview.log 2>&1 &

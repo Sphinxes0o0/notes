@@ -33,7 +33,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 NOTES_ROOT = Path(os.environ.get("NOTES_ROOT", Path(__file__).resolve().parent.parent))
-SKIP_DIRS = {"node_modules", ".vitepress", "courses", "wiki", "android", ".git", "public"}
+SKIP_DIRS = {"node_modules", ".vitepress", "courses", "wiki", "raw", "android", ".git", "public"}
 
 # Regex for placeholder noise
 PLACEHOLDER_PATTERNS = [
@@ -57,7 +57,7 @@ def iter_markdown(root: Path):
     for p in sorted(root.rglob("*.md")):
         if p.parent == root and p.name in {"AGENTS.md", "README.md", "TODO.md"}:
             continue
-        if any(part in SKIP_DIRS for part in p.relative_to(root).parts):
+        if p.relative_to(root).parts[0] in SKIP_DIRS or 'node_modules' in p.relative_to(root).parts:
             continue
         yield p
 

@@ -58,7 +58,7 @@ def main():
 
     for page in pages:
         source = page.relative_to(root).as_posix()
-        route = source[:-10] if source.endswith('index.html') else source[:-5]
+        route = source[:-10] if page.name == 'index.html' else source[:-5]
         current = urljoin(base, route)
         destinations.setdefault(current, source)
         references = References()

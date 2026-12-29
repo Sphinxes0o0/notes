@@ -1,21 +1,29 @@
 ---
 title: "Pyramid 技术知识库"
-description: "Pyramid 的概念页、来源摘要和综合分析已迁入 Notes，提供在线浏览与 Obsidian 使用入口。"
+description: "原 Pyramid 笔记的主题入口和资料索引。"
 ---
 
 # Pyramid 技术知识库
 
-Pyramid 与本网站统一在 Notes 中维护，覆盖 Linux 内核、C++、eBPF、网络、安全、算法和系统编程。网站中的技术笔记与知识库中的概念页、来源摘要可以配合阅读。
+原 Pyramid 的概念页已并入 Notes 的各个技术主题。可以从[技术知识库](../knowledge/index.md)浏览全部目录，或按下面的路径阅读。
 
-## 阅读入口
+## 按主题阅读
 
-- [知识库首页](https://github.com/Sphinxes0o0/notes/blob/main/wiki/pyramid/wiki/home.md)：按主题浏览概念与索引。
-- [概念目录](https://github.com/Sphinxes0o0/notes/tree/main/wiki/pyramid/wiki/entities)：查阅技术概念和交叉引用。
-- [来源摘要](https://github.com/Sphinxes0o0/notes/tree/main/wiki/pyramid/wiki/sources)：查阅书籍、论文、技术笔记及仓库摘要。
-- [综合分析](https://github.com/Sphinxes0o0/notes/tree/main/wiki/pyramid/wiki/synthesis)：阅读跨来源的比较和分析。
+- [Linux 内核与 eBPF](../kernel/reference/index.md)
+- [网络协议与数据路径](../network/reference/index.md)
+- [C++ 与 Rust](../ccpp/reference/index.md)
+- [QEMU](../qemu/reference/index.md)
+- [设计模式](../design_patterns/reference/index.md)
+- [数据结构](../datastructure/reference/index.md)
+- [安全与流量分析](../security/reference/index.md)
 
-## 使用 Obsidian
+## 查找出处
 
-将仓库中的 `wiki/pyramid/wiki/` 作为 Vault 打开。原有双向链接、主题索引和附件目录保持不变；GitHub 页面会显示双向链接原始文本，在 Obsidian 中可按知识图谱浏览。
+- [专题阅读路线](../knowledge/topics.md)
+- [来源摘要](../knowledge/sources/index.md)
+- [书目与原文索引](../knowledge/library.md)
+- [综合分析](../knowledge/synthesis/index.md)
 
-后续知识库内容直接在 Notes 中维护。原始资料快照保留在 `wiki/pyramid/raw/`，现有技术笔记仍在 `kernel/`、`ccpp/`、`network/` 等主题目录中编辑。
+## 维护笔记
+
+在对应主题目录中编辑 Markdown 文件，使用相对链接引用其他笔记。原始资料快照位于仓库的 `raw/`，不参与网站构建。

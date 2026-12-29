@@ -26,5 +26,8 @@ for (const file of indexes) {
   })
   const results = search.search('DetectionEngine', { prefix: true })
   assert.ok(results.some((result) => result.id.includes('/security/nids/snort3/')), 'Snort code identifiers are missing from search')
+  const references = search.search('Workflow', { prefix: true })
+  assert.ok(references.some(({ id }) => id.includes('/ccpp/reference/')), 'C++ reference pages missing from search')
+  assert.ok(!Object.values(data.documentIds).some(id => id.includes('/notes/raw/')), 'Archive text was indexed')
   console.log(`Search audit: ${data.documentCount} sections, ${data.index.length} terms, ${(Buffer.byteLength(raw) / 1024 / 1024).toFixed(2)} MiB; Snort query passed.`)
 }

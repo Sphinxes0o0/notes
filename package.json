@@ -11,7 +11,7 @@
     "check:navigation": "node .github/scripts/audit-navigation.js",
     "check:search": "node .github/scripts/audit-search-index.mjs",
     "check:assets": "node .github/scripts/audit-assets.mjs",
-    "check:pyramid": "python3 scripts/check_pyramid_import.py"
+    "check:knowledge": "python3 scripts/check_knowledge.py"
   },
   "devDependencies": {
     "husky": "^9.1.7",

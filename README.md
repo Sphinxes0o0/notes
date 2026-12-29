@@ -6,7 +6,7 @@
 
 ## 技术知识库
 
-Pyramid 的概念页、来源摘要和综合分析统一在本仓库维护。浏览[知识库首页](https://github.com/Sphinxes0o0/notes/blob/main/wiki/pyramid/wiki/home.md)，或在 Obsidian 中打开 `wiki/pyramid/wiki/`。网站的[知识库入口](https://sphinxes0o0.github.io/notes/tools/pyramid)提供在线阅读导航；[迁移记录](https://github.com/Sphinxes0o0/notes/blob/main/wiki/MIGRATION.md)说明历史、来源快照和附件的处理方式。
+浏览[技术知识库](./knowledge/index.md)或[在线阅读](https://sphinxes0o0.github.io/notes/knowledge/)。概念笔记放在各主题的 `reference/`，来源摘要和书目在 `knowledge/`。使用标准 Markdown 相对链接。`raw/` 保存来源快照、全文转录和历史维护记录，不参与站点构建。运动健康内容独立维护在 [Atlas](https://sphinxes0o0.github.io/atlas/)。
 
 ## 本地开发
 
@@ -45,6 +45,7 @@ npm run docs:preview  # 预览已构建的站点
 npm run check:links        # 检查正文中的内部链接，需要 Python 3
 npm run check:navigation   # 检查顶部导航、侧边栏及其入口
 npm run check:search       # 构建后检查搜索索引和实际查询
+npm run check:knowledge -- --dist  # 检查知识库页面及原始资料的发布边界
 npm run check:frontmatter  # 只读检查已跟踪文档的 title/description，缺失则失败
 npm run check:codeblocks   # 检查代码围栏和语言标记
 npm run audit:content      # 已跟踪内容审计；未复核候选会失败，需要 Python 3

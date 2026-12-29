@@ -23,4 +23,4 @@ description: "Tools Notes：目录结构。"
 
 ### 知识管理
 
-- [Pyramid 技术知识库](./pyramid.md) - 概念页、来源摘要、综合分析与 Obsidian 阅读入口
+- [技术知识库](../knowledge/index.md) - 按主题查阅概念、来源摘要和综合分析

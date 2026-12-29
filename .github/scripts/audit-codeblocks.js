@@ -20,6 +20,7 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
 const CONTENT_DIRS = [
+  'knowledge',
   'a2a', 'research', 'coding_agent',
   'ccpp', 'network', 'sys', 'midware', 'tools', 'kernel',
   'security', 'qemu', 'datastructure', 'design_patterns',

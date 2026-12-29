@@ -3,42 +3,58 @@
   "scope": "Tracked Markdown: short-page and prose-placeholder candidates. Source availability and proposed implementation checklists are retained explicitly. Missing prose links are advisory because navigation is audited independently.",
   "reviews": {
     "kernel/ebpf/ebpf-android-network.md": {
-      "categories": ["stubs"],
+      "categories": [
+        "stubs"
+      ],
       "reason": "专题短文，覆盖启动时加载和固定 BPF 对象、Doze 按 UID 过滤两个环节。",
       "sha256": "3b04f1df317a7aa4025c96ac7ef5e6807668c00add8c6afcde4c35ac3762f36a"
     },
     "network/linux_kernel/linux-advanced-routing-tc.md": {
-      "categories": ["stubs"],
+      "categories": [
+        "stubs"
+      ],
       "reason": "聚焦策略路由与 fwmark 分类，队列机制链接至独立 TC 笔记。",
       "sha256": "b7597a98bafd2242d64a3dfff99740c1edb4b5f6f8f3efd2897efc4a54a28485"
     },
     "network/linux_kernel/linux-network-packet-flow.md": {
-      "categories": ["stubs"],
+      "categories": [
+        "stubs"
+      ],
       "reason": "逐步列出 IPv4 本机收发路径，计数器诊断另有交叉引用。",
       "sha256": "0464ca7a305605d7fad49896214053909f144749552a242848ed893d88dacb20"
     },
     "network/performance/tcp-bypass-notes.md": {
-      "categories": ["stubs"],
+      "categories": [
+        "stubs"
+      ],
       "reason": "比较零拷贝、网卡卸载与 RDMA 的作用和限制。",
       "sha256": "b9df57832d78fb5c0cef0461e0a905e55d761b1b32af39fd55bbfaaf71bb76c9"
     },
     "network/protocols/arp-table-aging.md": {
-      "categories": ["stubs"],
+      "categories": [
+        "stubs"
+      ],
       "reason": "邻居状态速查，区分可达性和垃圾回收，附观察方法。",
       "sha256": "359d53a66c2117af86850e2b48e2dd91aa8680d9e3a861abf6f80d3d80f8c20d"
     },
     "network/tcpip/tcp-self-connection-plantegg.md": {
-      "categories": ["stubs"],
+      "categories": [
+        "stubs"
+      ],
       "reason": "围绕本机 TCP 自连解释同时打开和端口分配条件。",
       "sha256": "44f6fbb373a52e9bc14d663ada1a22ced7ddef50d1d0aa10bafda150420d7ceb"
     },
     "network/tcpip/tcp-troubleshooting-plantegg.md": {
-      "categories": ["stubs"],
+      "categories": [
+        "stubs"
+      ],
       "reason": "按握手、吞吐与异常断开三类症状组织的排查清单。",
       "sha256": "61323372253487fda67814c40f890bc6dcaa0082240b042b2c0d4569d8962a2c"
     },
     "sys/software-performance-deep-thinking.md": {
-      "categories": ["stubs"],
+      "categories": [
+        "stubs"
+      ],
       "reason": "性能度量短文，保留串行化时间和 Go 数据包处理案例。",
       "sha256": "9179f66d403dc8739f537d33ddcbb3a35ac311de4d53d3b0b1143879629dd47f"
     },
@@ -151,8 +167,8 @@
       "categories": [
         "stubs"
       ],
-      "reason": "工具与知识管理主题目录页；已核对现有工具及新增 Pyramid 阅读入口，无空白章节。",
-      "sha256": "28bc838797401d229c91bc6d172b4c02ebebc429217e023a429185384e87600c"
+      "reason": "Tools Notes：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "59f80b134a2cdfe52a0d227817e1b220b575cce4cc1ec8d54c81d165560d7253"
     },
     "coding_agent/hermes_memory_design.md": {
       "categories": [
@@ -347,8 +363,946 @@
       "categories": [
         "stubs"
       ],
-      "reason": "知识库阅读入口页；已核对主题概念、来源摘要、综合分析和 Obsidian 打开路径，不重复复制知识包正文。",
-      "sha256": "36bcc15acb35cfc934fee9d9b8ea5248da55ac0b88c48425be5903072769c377"
+      "reason": "Pyramid 技术知识库：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "ae6c37b519d053abd36c121398d6516827734fd0dedf0e84c7be9c8d7ef40d0f"
+    },
+    "ccpp/reference/cpp/nodiscard.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "nodiscard：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "859fc47ddffe38f096121762849fa40a7254ccc664194f8f661f6cd776b69129"
+    },
+    "ccpp/reference/cpp/workflow/workflow-config.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow 全局配置：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "86eec66eae27ead99c47906cf229f092cab96153ea9880c70b278b5a8a1941ea"
+    },
+    "ccpp/reference/cpp/workflow/workflow-connection-context.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow 连接上下文：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "658455b10dd2f392fb61fd9b43589ac5a8421d8277bc8cf6bf0e07425e01fe6b"
+    },
+    "ccpp/reference/cpp/workflow/workflow-counter.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow Counter：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "b4a9d5e52ae04b2c716c114116c819ca024c15f81b9fc44c90bf2942e409b04f"
+    },
+    "ccpp/reference/cpp/workflow/workflow-dns-server.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow DNS 服务器：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "b9eec4d9029a016cf6fb471b3b1a9eab28aa30dc10f54540fc0e5ddace5ab78b"
+    },
+    "ccpp/reference/cpp/workflow/workflow-dns.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow DNS：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "45fa3331dbeaf622383a7bab34f1c38a43824d121d9cd3197aaf67cc29d62660"
+    },
+    "ccpp/reference/cpp/workflow/workflow-error-handling.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow 错误处理：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "67f2fc98a4e5ef85f5ad28cdb6b672458a56fa2a40bf0092c3f951df7b19a1ae"
+    },
+    "ccpp/reference/cpp/workflow/workflow-exit-handling.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow 程序退出：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "583d61767be2dfe9ffcf3228792265dc00cd01961c6f42f32ebd418cd4a2bc10"
+    },
+    "ccpp/reference/cpp/workflow/workflow-go-task.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow Go Task：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "49dfa18ed98b549cb59e18e0cbd219280698078388be0bb136364debcc14c6eb"
+    },
+    "ccpp/reference/cpp/workflow/workflow-graph-task.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow Graph Task：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "56b7f836b44ed686e1ae486800725e383f70a08fe3849c174bafcdad6ca36a54"
+    },
+    "ccpp/reference/cpp/workflow/workflow-module-task.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow Module Task：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "b38ef4590697af4a9ba78cc14b80d6d4307b8d618ca526aee1ac999a2042d1c5"
+    },
+    "ccpp/reference/cpp/workflow/workflow-performance.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow 性能：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "b290eabe05854ab0a109055925c5e38d800f93bee452618ca9ae2d3990f2f457"
+    },
+    "ccpp/reference/cpp/workflow/workflow-redis-features.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow Redis 订阅：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "62e05a63afb05512bddd385270ad37c4e445126422f453d2e3b4b1ec3958585a"
+    },
+    "ccpp/reference/cpp/workflow/workflow-service-governance.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow 服务治理：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "e1d358c6d1d38e0c97e9c63266834854bcbc710d15e94eff668fa6d7e8e007a2"
+    },
+    "ccpp/reference/cpp/workflow/workflow-timer.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow Timer：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "ce104fb98d6e4602d3d078c64b003dac70d4039ca3ad08964f4c1a3dddb6c6c4"
+    },
+    "ccpp/reference/cpp/workflow/workflow-tlv-message.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow TLV Message：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "58d6b136c4793f79861abb50021e751e7fa1e9691a7a732beed02cb033307b44"
+    },
+    "ccpp/reference/cpp/workflow/workflow-tutorial-bugs.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Workflow 已知问题：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "bb266fbade4efdc0d7b6f6a67d90e052f82bd9683edd1e14b7427a308ac3160c"
+    },
+    "datastructure/reference/index.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "数据结构 · 阅读目录：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "54f746e19e489915eb34e2987440411040bb9f053cce24dd657b1cf3fe4e1958"
+    },
+    "design_patterns/reference/cpp/design-patterns/factory-pattern.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Factory Pattern (工厂模式)：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "ec1c81dba42569c9a38dfdae5b54845057d17186bc657f6c35da0ab52c257690"
+    },
+    "interview/reference/index.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "面试 · 阅读目录：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "e1d2637ec02ac7fdb03cc509e87b19681c72aa83ce6319b3ff183bbdfb2ef0ca"
+    },
+    "kernel/reference/linux/kernel/mm/linux-kernel-mm.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Linux Kernel Memory Management (MM)：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "2c16a5c83c9d9fb139f5c86e6b004f0145ecec74a8cc665509e5c94feadf15c9"
+    },
+    "knowledge/guides/arm.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "ARM Architecture：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "6b65de46af9582a4a843ba52cecc3811d0830a188b2f7b637101b172dfa19e34"
+    },
+    "knowledge/guides/interview.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Interview Preparation：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "f6d3b531be313a681317e55e812626506a732d177d3c5e8ff32c851307bebcaf"
+    },
+    "knowledge/guides/linux-kernel-handson.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Linux Kernel — Hands-On：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "aa40b012bc49463c81fd8dfd3c8adc479912b5d7c3b5e747246e4586807cd86c"
+    },
+    "knowledge/guides/linux-network.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Linux — Networking：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "057d248e18d85df8d3278f2750b8859cd3b4027b4fcc281d39b6927ec84535fb"
+    },
+    "knowledge/guides/math.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Mathematics：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "8f98db81c0c38166f094f0f85cfe12563a2ffb0d571d28d94c9db25bf0756583"
+    },
+    "knowledge/guides/openbmc.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "OpenBMC — BMC 固件与服务器管理：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "354433de0f29f466deb12d5b3262284a27fec3289f061e8ac71ed675c1d09d70"
+    },
+    "knowledge/guides/qemu.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "QEMU — Emulator Architecture：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "6b1f24c7ba3083b15e5421060668ec2d3f360212486f5165053cc8a571a65eb8"
+    },
+    "knowledge/guides/rust.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Rust Programming Index：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "3c89e2792621008c4b8f141cd0e035a6d3fae443b6991febf1c2bba33730f693"
+    },
+    "knowledge/guides/se.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Software Engineering：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "12063ea083b50046d2acf7322d53f829eb087b4be22c7bb1aef9f54df6f54302"
+    },
+    "knowledge/guides/sys-prog.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "System Programming：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "722d231e3e7916dab7a7241c849080c7226f0c7e760771af6f7e30179b1567d7"
+    },
+    "knowledge/guides/tools.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Tools — 开发与系统工具：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "13e490044c949ab8f888eb16ba577c5d2da3afa10b6498808c20bf4a735dc552"
+    },
+    "knowledge/index.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "技术知识库：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "255291df8e995d301d1afddcaa24c20f1c4e19ebcd907c5dc2b48e70738aa6ad"
+    },
+    "knowledge/reference/hyperscan.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Intel Hyperscan：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "606d6b4d62976d71e1a99d9495d44fc23ded5c86cfa4b3083aad13b27daebae5"
+    },
+    "knowledge/reference/linux/ebpf.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "eBPF — Index：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "ce8df19a01fde62859f46fb5cfce957cc9720638f6a52aa37db4e397762c57dd"
+    },
+    "knowledge/sources/book-franca-user-guide-0-12-0-1.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "franca_user_guide_0_12_0_1：仅有文件信息与首页预览，保留为历史书目线索，不作为全文摘要。",
+      "sha256": "baf980a4d546521f91c1e70990f5d526c6a232f61f6504abf4ab1d4f7eb6c4e3"
+    },
+    "knowledge/sources/book-lets-get-rusty-rust-入门指北-基础设施.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Let's Get Rusty!  -- Rust 入门指北_ 基础设施：仅有文件信息与首页预览，保留为历史书目线索，不作为全文摘要。",
+      "sha256": "be212b6732087503c579827951d36f7ca13c0a164a3a2ed9c4ed84940981c6fc"
+    },
+    "knowledge/sources/book-lets-get-rusty-rust-入门指北-语言简介.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Let's Get Rusty!  -- Rust 入门指北_ 语言简介：仅有文件信息与首页预览，保留为历史书目线索，不作为全文摘要。",
+      "sha256": "ef76ce6da10118d6b633106df6667c345a7c6207ab0decde83297e0cc9dc92c8"
+    },
+    "knowledge/sources/book-泛型编程与stl中文版.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "泛型编程与STL中文版：仅有文件信息与首页预览，保留为历史书目线索，不作为全文摘要。",
+      "sha256": "f3957fb1fc3eccd282031bc3adaf7d52c7669d466a96904c4bda0326f7e5d36a"
+    },
+    "knowledge/sources/bookmark-hld-handbook.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "The HLD Handbook：保留为来源摘要，记录原文主题与出处。",
+      "sha256": "093670bab366aaeb9c33e2fdfa425f78eff3692e16e1c90a50931d5f3de1ac2e"
+    },
+    "knowledge/sources/github-liuzengh-design-pattern.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Design Patterns In Modern C++ (中文版)：保留为来源摘要，记录原文主题与出处。",
+      "sha256": "6fa981a113b0b7d6d8427d098165c000e1fcd57fd9b7d880043c9a66d7c10112"
+    },
+    "knowledge/sources/github-modern-cpp-skills-m10.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "m10-performance — C++ Master: Performance Mental Model：保留为来源摘要，记录原文主题与出处。",
+      "sha256": "40faab11b50ddfb92d520e58abb37e85bf7a180f696789734534d9e3c7e37974"
+    },
+    "knowledge/sources/github-modern-cpp-skills-m13.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "m13-domain-error — C++ Master: Domain Errors Mental Model：保留为来源摘要，记录原文主题与出处。",
+      "sha256": "e4654cee53317416907a88c461091dbbfb13492c0a343c8cdbab79103eec5213"
+    },
+    "knowledge/sources/kernel-block-index.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "WoWoTech Linux Kernel Block Index：保留为来源摘要，记录原文主题与出处。",
+      "sha256": "89a80ed63eca6be8cfe499e711630fef9a6aac948d8fd2791930896640d27b76"
+    },
+    "knowledge/sources/notes-design-patterns.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "设计模式笔记：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "8c712f1fa4372217b228b188725d026f2ff6af5a8a954dda278fb80bd2fa6740"
+    },
+    "knowledge/sources/notes-interview.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "面试准备笔记：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "ce4865ba8efc20ec902f9ab02548f4fcb8bc25d530d03c6223e08e7902279be5"
+    },
+    "knowledge/sources/notes-kernel-crypto.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Linux Kernel Crypto Subsystem Notes：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "c48b4dcd7ca04b8109c8d7f192789bc9f72e311f33d74ac6bf1e6dd12228dc6d"
+    },
+    "knowledge/sources/notes-kernel-ipc.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Linux Kernel IPC Subsystem Notes：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "f5fc49566a6c75cf1e39573d2704b392783252f2df37818a8531fff9bdda44c6"
+    },
+    "knowledge/sources/notes-kernel-locking.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Linux Kernel Locking Subsystem Notes：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "e677c364aa3ff792b14e1bf31c3596ed06598af3c354e478f855e4496000bc0c"
+    },
+    "knowledge/sources/notes-kernel-rcu.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Linux Kernel RCU Subsystem Notes：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "c4b088714c7304937a73bc20eb376eee2822282b111fcd6fb2350e370f28cae2"
+    },
+    "knowledge/sources/notes-kernel-sound.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Linux Kernel Sound Subsystem Notes：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "6cd0db8bd33905639b0bbf45ee0cd52e1efa3b9ad8597cbd31d00fd88110d145"
+    },
+    "knowledge/sources/notes-kernel-time.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Linux Kernel Time Subsystem Notes：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "17b129cae7132cf678af4d8c901c67f198cc50e7869300aca9ea8cfc68f1d768"
+    },
+    "knowledge/sources/notes-midware.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "中间件笔记：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "8afa113812d478aa4228e7c6805b8633ea6c7428bcced659cfb492ee3ee07a38"
+    },
+    "knowledge/sources/notes-netfilter.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Linux Kernel Netfilter Notes：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "b72d95c7f4681b59fd01b20aaaced4d9c781381fbbd9e0c9ce75544d30dcc9ab"
+    },
+    "knowledge/sources/notes-os-fundamentals.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "操作系统基础 (39 lectures)：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "da89a75c6b13e2519e45b89af13eb907402b26b8424ee3da233759022819cc50"
+    },
+    "knowledge/sources/notes-os.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "操作系统学习笔记：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "fc365bc863e3325251d5af0992b372ca21693783e78822d70416a27ed50e3e40"
+    },
+    "knowledge/sources/notes-security.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "安全工具笔记：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "2d55e6f5f437fe9da9a1687f0e2eb5f4be04813df2f0e1b86b0f688891f2122b"
+    },
+    "knowledge/sources/notes-sys.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "系统编程笔记：原技术笔记的来源索引，具体知识点由关联正文承载。",
+      "sha256": "d58091ebfa1e93b9d164930f29dcf2c898baf479694be8e73f88a33cd59ad1f6"
+    },
+    "knowledge/sources/paper-commonapi-basic.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "commonapi_basic：仅有文件信息与首页预览，保留为历史书目线索，不作为全文摘要。",
+      "sha256": "f7468ad3961917144655b6f353b4df5c72bbdb8cae4abb526a7f75c5c62f0324"
+    },
+    "knowledge/sources/paper-linux-network-stack.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "linux_network_stack：仅有文件信息与首页预览，保留为历史书目线索，不作为全文摘要。",
+      "sha256": "17a9f00501a4bbbea519b432bfe0bcd292c08bbf52d6e80c66e8950500ba3c49"
+    },
+    "knowledge/sources/paper-netmap-interface-introduction.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "netmap_interface_introduction：仅有文件信息与首页预览，保留为历史书目线索，不作为全文摘要。",
+      "sha256": "a855732b6b2fd2ead0a4900e7be28789bfb2aef530b315734aad386fa780427d"
+    },
+    "knowledge/sources/paper-someip-4-2-1-error-processing.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "someip_4_2_1_error_processing：仅有文件信息与首页预览，保留为历史书目线索，不作为全文摘要。",
+      "sha256": "c434118b6ce5f7478e3e14174e68530137d7dbe6d86409136d84b4f272ab7153"
+    },
+    "knowledge/sources/paper-someip-4-2-1-sd-header.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "someip_4_2_1_sd_header：仅有文件信息与首页预览，保留为历史书目线索，不作为全文摘要。",
+      "sha256": "77d82dd4b1e017f51736f4137d6999ae844e13dd6a8172a1c68beb8ddba8d34f"
+    },
+    "knowledge/sources/paper-tcp-protocol-rfc-design-implementation.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "tcp_protocol_rfc_design_implementation：仅有文件信息与首页预览，保留为历史书目线索，不作为全文摘要。",
+      "sha256": "4183eb65cd688f986371eddff7edc58b53400aa45b8c028e197b20caeafba4b4"
+    },
+    "knowledge/sources/paper-vsomeip-endpoints.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "vSomeIP_Endpoints：仅有文件信息与首页预览，保留为历史书目线索，不作为全文摘要。",
+      "sha256": "66353ce60e8fec36ee53af3f7ff068cf2c94053d7d930463696fd946408189ef"
+    },
+    "knowledge/sources/pdf-book-21st-century-c.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "21st Century C, 2nd Edition：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "d4776517a70d706597d788947dc27bc04b7e468ffecd008919902e588e2c58d7"
+    },
+    "knowledge/sources/pdf-book-21st-century-cpp.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "21st Century C++：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "260173c10ec7348082322a124c2ea1e9993dd22e21e52ac3d33172d854778b96"
+    },
+    "knowledge/sources/pdf-book-advanced-memory-mgmt-cpp.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Advanced Memory Management in Modern C++：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "4868b4fbae42543f895ea833e27ddbbe55162e4c2b4624ff3d6d1f60ed81f5f6"
+    },
+    "knowledge/sources/pdf-book-arm-armv8-a-profile.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "ARM Architecture Reference Manual for A-profile Architecture (Version M.a.a)：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "e764033134bf2cd63c75220f1bfcedd54ff27fd49af39691e432b95b160af903"
+    },
+    "knowledge/sources/pdf-book-armv8-arm.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "ARM Architecture Reference Manual Armv8, for Armv8-A (DDI 0487F.c)：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "8201b0645ac1987f56abf561e3bf35e3941b7885cf62d22876c194f60e7f83d7"
+    },
+    "knowledge/sources/pdf-book-basic-set-theory.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "基础集合论：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "e87ef9492346acc5bc1c5ab64b5221a38b8e38bef3c229771dca6cf930b02b3e"
+    },
+    "knowledge/sources/pdf-book-bulletproof-tls-pki.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Bulletproof TLS and PKI, 2nd Edition：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "d982f1ce3db6c18990bcf0804a8c478dcd2d61f83b9f788c4974aae3f83f68f1"
+    },
+    "knowledge/sources/pdf-book-c-in-a-nutshell.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "C in a Nutshell, 2nd Edition：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "d058cdc7f45d1659488c4988d6e4bf8fa769c6fe3e0f2e5b44767d147e6eec7a"
+    },
+    "knowledge/sources/pdf-book-cache-memory.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Cache Memory：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "4c2ab1b4b6e67717939b7c8ef0e6fa52895fe9fe82f30fcfa22a47188b016c9c"
+    },
+    "knowledge/sources/pdf-book-concurrency-modern-cpp.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Concurrency with Modern C++ (中文版)：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "c57f56597ffb0bf0979d334924b73ba770f5e439149ce215508e01fb0e11c503"
+    },
+    "knowledge/sources/pdf-book-cortex-a9-trm.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Cortex-A9 Technical Reference Manual (Revision r4p0)：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "5d40d648f6efce542dba7c621c55341a9156e151c4ea2711b7fbd7a374d3382c"
+    },
+    "knowledge/sources/pdf-book-cpp-concurrency-guide.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "C++ 并发编程指南：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "e8eaa5dcbd004603001a43fb9d167b5006fcb3cce3a957f599b1ee699efc9f4f"
+    },
+    "knowledge/sources/pdf-book-cpp-perf-optimization.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "C++ 性能优化指南：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "2e95a32c02f701279890d7c371c989a4e04353c8552ac8c0bfb681316e80c8e4"
+    },
+    "knowledge/sources/pdf-book-cpp-template-metaprogramming.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "C++ Template Metaprogramming — Template元编程：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "9fad058e43a02e58b5afe86c2c939213219e59d37542f91aebcf737a5ab8f991"
+    },
+    "knowledge/sources/pdf-book-cpp-templates-complete-guide.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "C++ Templates: The Complete Guide, 2nd Edition (中文翻译版)：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "32b45b732a6d74d224908c4947441292aa92dac510268f17bf50363649a82c14"
+    },
+    "knowledge/sources/pdf-book-cpp-templates-v2.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "C++ 模板（第二版）：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "92145d48f3909ed40087a50f804ea88e33ccdf0dc24d1f74daab593e92eed68b"
+    },
+    "knowledge/sources/pdf-book-cpp17.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "C++17 标准详解：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "0e6657746ee7cea2e7cd157005fee49f45901c3fee3338c62a952e7d3120ac0f"
+    },
+    "knowledge/sources/pdf-book-cracking-coding-interview.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Cracking the Coding Interview, 6th Edition：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "b0df7f9f45e0eefd4777beb933d997b05e1ee04311dc5ab41580f225f957d77c"
+    },
+    "knowledge/sources/pdf-book-csapp.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Computer Systems: A Programmer's Perspective, 3rd Edition：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "18a79a3ff057824a2cf85504c913bba03e5631a550b2649588d930d466925708"
+    },
+    "knowledge/sources/pdf-book-deep-linux-kernel.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "深入理解 Linux 内核：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "7dc1519d9aa46205bb7b2292b377d8d64dd49bfed822fed7a6e71c85ece5b059"
+    },
+    "knowledge/sources/pdf-book-ds-algos-cpp.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Data Structures and Algorithms in C++, 2nd Edition：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "db0f3f84e61ceb6809cb1e57cc80af582bc057d2e434effa11cd20d7ac7aa98f"
+    },
+    "knowledge/sources/pdf-book-ebpf-beginners-guide.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "A Beginner's Guide to eBPF Programming for Networking：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "0e6cd7147030e96ac9a345ac0d0b5986bee9449ef29a73335b0abc41906209d2"
+    },
+    "knowledge/sources/pdf-book-ebpf-technical-practice-v2.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "eBPF 权威指南：技术实践与内核源码分析（第2版）：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "191f68388df1316be867a480f7a6e465c6619031c64898162f3f3bab1b8e00b4"
+    },
+    "knowledge/sources/pdf-book-effective-stl.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Effective STL (中文版)：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "35a167ae14be26f2d9618962df7dffece85c4eaddb025ded442605923fd4239a"
+    },
+    "knowledge/sources/pdf-book-first-algo-book.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "我的第一本算法书：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "d932858ce3dae01a66084aacb0a579bc7329206ebfd42025d97a3dd24b0173dd"
+    },
+    "knowledge/sources/pdf-book-gof-design-patterns-cpp.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "GoF设计模式：23种设计模式解析及C++实现：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "bc92cd94e24d58cff935439a1814880f9ae804a7d562ea7326b72b805da01e1c"
+    },
+    "knowledge/sources/pdf-book-gof-design-patterns.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "GoF设计模式精解附C++实现：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "2dbd40f321cb1bd0602205a26dcff0e3218acff58f3e44614e0a4235a974a86a"
+    },
+    "knowledge/sources/pdf-book-linux-kernel-0-12.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Linux内核0.12完全注释：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "994c93f4ad1b0ab196b3ca07a4d6abbd623520f24c12702d19c43b541d050224"
+    },
+    "knowledge/sources/pdf-book-linux-kernel-commentary.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Linux内核注释（第三版）：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "87ea47d98b0e2373e58c14f0a87b6d7b61af3ab56cdaf46df5af5c39cfbee3ff"
+    },
+    "knowledge/sources/pdf-book-linux-kernel-deep.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "深入理解Linux内核：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "1f5291675b9add518be6a9e512e61af63527076cea0a63126d21d2f6b17d3388"
+    },
+    "knowledge/sources/pdf-book-lwip.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "LwIP 协议栈源码详解：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "79f337d373976fe4e734b0458bd19b5287a60a58529efb11526631e59a2e1d4e"
+    },
+    "knowledge/sources/pdf-book-nonlinear-dynamics-chaos.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Nonlinear Dynamics and Chaos：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "63d03cf4be43b1b7524578a9c502e8b49b66cf142aafa2f37b667acef700d882"
+    },
+    "knowledge/sources/pdf-book-openssl-cookbook-zh.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "OpenSSL Cookbook：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "c2a24b8c3f435b2c3c9e9a304ec7d91cc97f50c1dd56f397df75e180969804b2"
+    },
+    "knowledge/sources/pdf-book-partial-differential-equations.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "偏微分方程：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "7142b7d396324ecdf87c8959270830bc367b7fe8193133d6bfebd7477d71eea8"
+    },
+    "knowledge/sources/pdf-book-professional-cpp-6ed-zh.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Professional C++, 6th Edition (Chinese)：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "3c14c61b35670006a520e6640bed55b73b3d061b716b36d2bcc87d3e85b6d304"
+    },
+    "knowledge/sources/pdf-book-programming-rust.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Programming Rust, 2nd Edition：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "5f8657d433b08ae1884f2cdb18c5a5a49e5b50e31187b403cd56a37fe1897351"
+    },
+    "knowledge/sources/pdf-book-sedgewick-graph-algos.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Algorithms in C, Part 5: Graph Algorithms, 3rd Edition：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "be6dd718b0f92a9657c0bfada82e170079b3230d94698281444fe621968b863e"
+    },
+    "knowledge/sources/pdf-book-taocp-vol1.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "The Art of Computer Programming, Vol 1: Fundamental Algorithms, 3rd Edition：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "1c12844a59b2b06ea337525a76cf8523de7913c53b86733ef9f19364241794b2"
+    },
+    "knowledge/sources/pdf-book-the-book-of-modern-cpp.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "The Book of Modern C++：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "820a1acb31faeb773e31f196955603484ee262c63fc517898cdbf3dfc7be6501"
+    },
+    "knowledge/sources/pdf-book-threads-locks.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Threads and Locks：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "693826f4a2ed4ce823b0f7db7bb4603e230930ec1158aba374f51054c91d81fd"
+    },
+    "knowledge/sources/pdf-book-trustzone-optee-dev-guide.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "手机安全和可信应用开发指南：TrustZone 与 OP-TEE 技术详解：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "6a5b46814ab5aec10ff622fe51bb16a1812ac30383c71e8224fa29fb53500173"
+    },
+    "knowledge/sources/pdf-book-unix-programming-tools.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Unix Programming Tools：简短书目，保留书籍信息、内容提要和相关主题链接。",
+      "sha256": "46fe10f2f2e70980611fcb8b71f56369a8322f472fc8032a4c64906018b68db9"
+    },
+    "knowledge/sources/pdf-cpp-nginx-module.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Nginx模块开发指南：使用C++11和Boost程序库：保留为来源摘要，记录原文主题与出处。",
+      "sha256": "65e72ffd73e81063ad9d28facc472a24385c326f11ca7fee778eb53d437ed20b"
+    },
+    "knowledge/sources/pdf-ptp-security.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "PTPsec: Securing Precision Time Protocol Against Delay Attacks：保留为来源摘要，记录原文主题与出处。",
+      "sha256": "f191954c37e67aff6065f652e30e7099a096e2112a7b3f8ad64d9530e4883bd4"
+    },
+    "knowledge/sources/pdf-ptpsec.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "PTPsec: Secure PTP for Time-Sensitive Networks：保留为来源摘要，记录原文主题与出处。",
+      "sha256": "6bbb6bafde1e421ebd5606648d0232da02fcee2bde92ee353c8d00ab88498dfc"
+    },
+    "knowledge/sources/pdf-slides-kernel.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Linux Kernel / 调试工具 — Slides (3 talks)：保留为来源摘要，记录原文主题与出处。",
+      "sha256": "1951ac1a3bbfcec92b5f46e07b8e673a96348ee56bc9164720373b68fdfd6346"
+    },
+    "knowledge/sources/pdf-slides-tools.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Tools / Build / 异构计算 — Slides (2 talks)：保留为来源摘要，记录原文主题与出处。",
+      "sha256": "5081ce1545a7c0139e30a9485bfe9bd2aadb18cbff7ee5198bb05b0c6e893d01"
+    },
+    "knowledge/synthesis/index.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "综合分析 · 阅读目录：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "95df9b8ca8cabee155299f3a1e8e37d0a695329ab48c96dc36826fc57eafd406"
+    },
+    "knowledge/synthesis/topic-network-fundamentals.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "计算机网络基础综合 (Network Fundamentals)：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "d9087dc0033511a84ad43d47c87f676281d38ff392d5fc75f9dba9f0cc2f4253"
+    },
+    "knowledge/synthesis/topic-os-fundamentals.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "操作系统基础综合 (OS Fundamentals)：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "fca3a5f96213b333f8fc3f3288483fe52d61c78fc6b1eb865bced72a8c4f665e"
+    },
+    "midware/reference/index.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "分布式系统 · 阅读目录：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "ccb122e420ea9c53df789bc421971310126a88e9b392329adc1cbcd33684d8c9"
+    },
+    "network/reference/linux/network/modern-lb-proxy.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Modern Load Balancing and Proxying：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "342d4d79c1fca170d367c5fb6607bcdb61670b8e6ef772f9144b7c7d9132a630"
+    },
+    "os_fundamentals/reference/index.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "操作系统基础 · 阅读目录：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "a3a62cc7d4aacc0d9e29c43b85553d197ab6441bb5a7d57c8112c1b50d2d8173"
+    },
+    "qemu/reference/index.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "QEMU · 阅读目录：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "715fa7d4121caee83e78bb99175c8b9d348ed317af6866ca3be4d7cb13ee49b6"
+    },
+    "qemu/reference/linux/qemu/qemu-block-layer.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "QEMU 块设备层：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "5992e90007a55380767ee55f131cba21c467ee23f1e849956dc2becf9fad27c8"
+    },
+    "security/reference/linux/snort3/packet-capture.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Packet Capture：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "a32061e391a4a205fb702629309b52e5f42359f6ce74968fa4305c5c302ae059"
+    },
+    "security/reference/linux/snort3/snort3.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Snort3：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "ed00e1775b0d9accb73423b55c1a5ebb949ea87a2cb934945892d50a140c517f"
+    },
+    "security/reference/linux/snort3/stream-reassembly.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "TCP Stream Reassembly：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "11e60852d0d05b1a741cc4315839f88635e3c6ed35de8cba02c6392b13587463"
+    },
+    "security/reference/security/certificate-transparency.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Certificate Transparency (CT)：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "646809d9f3ca959b558cc18de0c109934615b883a8a04d9a710aaf87ab4c567a"
+    },
+    "security/reference/security/intrusion-detection-system.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Intrusion Detection System (IDS)：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "ed90dc6bfcd1f52d5b89e227eab4eafa6c39e12e4c21b3ff54fb6ae3bcb6c0da"
+    },
+    "security/reference/security/network-intrusion-detection.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "Network Intrusion Detection：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "b5124caba10fca8cad942257d2d3d6efc65257002a79d4869755c915d2eb6e0b"
+    },
+    "security/reference/security/tls-handshake.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "TLS Handshake：独立概念说明，保留与相关主题的交叉引用。",
+      "sha256": "959d034b284acf612f79eee7979601692b9f249204962d8614de9a42d6888dbb"
+    },
+    "tools/reference/index.md": {
+      "categories": [
+        "stubs"
+      ],
+      "reason": "开发工具 · 阅读目录：主题导航页，保留相对链接供站点和 GitHub 阅读。",
+      "sha256": "dc577da887913d88560a513a7ee0707e6e250a671b505b3886142673a1014fd7"
+    },
+    "knowledge/guides/design-patterns.md": {
+      "categories": [
+        "placeholders"
+      ],
+      "reason": "Design Patterns：placeholder 描述空对象模式的默认行为。",
+      "sha256": "cef81dc51c65b1310de18f21d2c96178ad0c124d8421321189c88b6cb23347f7"
+    },
+    "knowledge/reference/pi-agent.md": {
+      "categories": [
+        "placeholders"
+      ],
+      "reason": "Pi Agent (π Agent)：Todo 是编程助手的任务管理能力或命令名。",
+      "sha256": "881bb4f313f4b72d31ace69168efa469a473da5618040bdf02afaa9f6027a71f"
+    },
+    "knowledge/sources/handson-rust-interpreters.md": {
+      "categories": [
+        "placeholders"
+      ],
+      "reason": "Writing Interpreters in Rust: A Guide：如实记录原教程中垃圾回收章节的进度，保留现有章节摘要。",
+      "sha256": "d550941279a349ad979c98f9c06b2948c12091a011dbd2f33cd6d1ac0b895b73"
+    },
+    "knowledge/sources/notes-pi-agent-ecosystem.md": {
+      "categories": [
+        "placeholders"
+      ],
+      "reason": "Pi 扩展生态与能力 — 9 官方示例 + MCP 曲线救国 + SDK 嵌入：Todo 是编程助手的任务管理能力或命令名。",
+      "sha256": "95bad0980b3e5d7af820da1df5a3ce08d187046ce33a859d48e06d0c60f9fd5a"
+    },
+    "knowledge/sources/notes-pi-agent.md": {
+      "categories": [
+        "placeholders"
+      ],
+      "reason": "Pi Agent — 主体笔记：Todo 是编程助手的任务管理能力或命令名。",
+      "sha256": "9b9b9fb5307a5f4ad19b74f6fc8e0591fc4f0a3055848e996b5319d1c0dc60b0"
+    },
+    "knowledge/synthesis/comparison-terminal-coding-agents-2026-06.md": {
+      "categories": [
+        "placeholders"
+      ],
+      "reason": "Terminal Coding Agents 横向对比 (2026-06)：Todo 是编程助手的任务管理能力或命令名。",
+      "sha256": "c843e674a37bd48721f1624b6fff05fe5f047ff1906c62a7715442572f7251cf"
     }
   }
 }

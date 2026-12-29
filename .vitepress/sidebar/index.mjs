@@ -14,7 +14,19 @@ import qemuSidebar from './qemu.mjs'
 import kernelSidebar from './kernel.mjs'
 import interviewSidebar from './interview.mjs'
 
-export default {
+const sidebar = {
+  '/knowledge/': [{
+    text: '技术知识库',
+    items: [
+      { text: '全部主题', link: '/knowledge/' },
+      { text: '阅读路线', link: '/knowledge/topics' },
+      { text: '专题导航', link: '/knowledge/guides/' },
+      { text: '通用技术概念', link: '/knowledge/reference/' },
+      { text: '来源摘要', link: '/knowledge/sources/' },
+      { text: '综合分析', link: '/knowledge/synthesis/' },
+      { text: '书目与原文', link: '/knowledge/library' }
+    ]
+  }],
   '/a2a/': a2aSidebar,
   '/ccpp/': ccppSidebar,
   '/sys/': sysSidebar,
@@ -32,3 +44,12 @@ export default {
   '/kernel/': kernelSidebar,
   '/interview/': interviewSidebar,
 }
+
+for (const topic of ['ccpp', 'kernel', 'network', 'midware', 'security', 'tools', 'datastructure', 'design_patterns', 'os_fundamentals', 'interview', 'qemu']) {
+  const prefix = `/${topic}/`
+  sidebar[prefix] = [
+    { text: '知识库 · 阅读目录', link: `${prefix}reference/` },
+    ...sidebar[prefix]
+  ]
+}
+export default sidebar
